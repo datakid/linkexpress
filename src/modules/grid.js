@@ -8,7 +8,7 @@ import { BentoSolver, LAYOUTS } from './views/bento.js';
 import { createCard } from './card.js';
 import { assignPointerFieldDirty } from './pointer-field.js';
 import { lastInteractionPoint, railCenter } from './origin.js';
-import { buildIconPlate, centerIconRows, fitIconLabels, iconCols, iconItems, iconsRO, repackIcons } from './views/icons.js';
+import { buildIconPlate, centerIconRows, fitIconLabels, iconCellCount, iconCols, iconItems, iconsRO, repackIcons } from './views/icons.js';
 import { viewMode } from './theme.js';
 import { assignFirstCardBatchDone, firstCardBatchDone, isNarrowViewport, supportsViewTimeline } from './tabs.js';
 
@@ -138,9 +138,9 @@ export const renderCards = (grid, categoryId, { useCache = false } = {}) => {
   const frag = document.createDocumentFragment();
   const isBootBatch = !firstCardBatchDone;
   if (iconsView) {
-    const cols = iconCols(grid);
-    grid.style.setProperty('--ic-cols', String(cols));
     const entries = iconItems(cat);
+    const cols = iconCols(grid, iconCellCount(entries));
+    grid.style.setProperty('--ic-cols', String(cols));
     entries.forEach((it) => {
       if (it.n > 1) {
         it.el = buildIconPlate(it, cat, isBootBatch);

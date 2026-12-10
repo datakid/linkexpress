@@ -22,11 +22,15 @@ export const centerIconRows = (rows, cols) => {
   });
 };
 
-export const iconCols = (grid) => {
+export const iconCellCount = (items) => items.reduce((sum, it) => sum + it.n, 0);
+
+export const iconCols = (grid, cells = 0) => {
   const cs = getComputedStyle(grid);
   const w = grid.clientWidth - (parseFloat(cs.paddingInlineStart) || 0) - (parseFloat(cs.paddingInlineEnd) || 0);
   const min = parseFloat(cs.getPropertyValue('--ic-min')) || IC_MIN;
-  return Math.max(4, Math.floor(w / min));
+  const base = Math.max(4, Math.floor(w / min));
+  if (!document.body.classList.contains('is-zen') || cells <= base * 2) return base;
+  return Math.max(base, Math.min(Math.floor(w / (min * 0.9)), Math.ceil(cells / 2)));
 };
 
 export const fitIconLabels = (grid) => {
@@ -80,7 +84,7 @@ export const repackIcons = (grid) => {
   const items = grid._icItems;
   if (!items || grid.dataset.layout !== 'icons') return;
   if (gridSwitch) { grid._icDeferred = true; return; }
-  const cols = iconCols(grid);
+  const cols = iconCols(grid, iconCellCount(items));
   if (cols === grid._icCols) return;
   grid._icCols = cols;
   grid.style.setProperty('--ic-cols', String(cols));
