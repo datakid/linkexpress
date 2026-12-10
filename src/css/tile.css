@@ -74,6 +74,7 @@
     background-size: calc(var(--an) * 100%) calc(var(--arows) * 100%);
     background-position: calc(var(--ac) / var(--adx) * 100%) calc(var(--ar) / var(--ady) * 100%);
   }
+  .app-icon-wrapper > .mark-stack:has(> .mark-fav) { inline-size: 100%; block-size: 100%; }
   @media (min-width: 1025px) {
     .card-hero .app-icon-wrapper { grid-area: icon; }
   }
