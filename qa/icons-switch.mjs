@@ -333,7 +333,7 @@ const closedPlate = (browser, base) => async () => {
 const opticalSizing = (browser, base) => async () => {
   const { ctx, page } = await open(browser, base, { view: 'icons', tab: 'core' });
   const manifest = await page.evaluate(() => fetch('icons/manifest.v2.json', { cache: 'no-store' }).then((r) => r.json()));
-  const wanted = (ink) => (ink > 0 && ink <= 1 ? Math.round(Math.min(1.14, Math.max(0.86, Math.sqrt(0.29 / ink))) * 100) / 100 : 1);
+  const wanted = (ink) => (ink > 0 && ink <= 1 ? Math.round(Math.min(1.425, Math.max(1.075, Math.sqrt(0.29 / ink))) * 100) / 100 : 1);
   const bySig = new Map();
   for (const [key, e] of Object.entries(manifest.icons)) {
     const g = e.glyph;

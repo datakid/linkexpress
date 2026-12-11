@@ -120,6 +120,7 @@ Harvest Studio is a separate project. The launcher keeps accepting the current m
    - `tint`: `[base, light, deep]` as `#rrggbb`, chosen in OKLCH. `base` has L 0.56–0.66 and C 0.09–0.16; `light` is L +0.12…+0.16 over base with hue −8…−14°; `deep` is L −0.18…−0.24 with hue +10…+16°. For yellows and olives (h 70–115) use C ≥ 0.11 and rotate the hue toward amber (−10°). White on `base` must reach 3.0:1
    - `ink`: the fraction of the 192×192 canvas covered by alpha ≥ 0.5 (0–1). The launcher reads only this field, for optical sizing
    - `bbox`: `[x, y, w, h]` of the mark in 0–1 units
+   - Optical sizing: Studio exports draw each glyph at 0.8 of its symbol box, so `ink` is about 0.64 of what the first export gave. The launcher scales a glyph by `sqrt(0.29 / ink)` clamped to 1.075–1.425, which is the original 0.86–1.14 divided by 0.8, so glyphs keep the same painted size. If a future export changes that shrink, scale both clamp values by the same factor in `src/modules/marks.js` and `qa/icons-switch.mjs`; the optical sizing check fails when most glyphs sit on a clamp
    - `layers`: `1` or `2`, whether a mid-level plane exists
    - `tintRole`: `"brand"` when the tint came from the favicon, `"authored"` when it came from `links.json`
 5. Consistency across the set: one stroke weight family (solid shapes, at least 2 px stroke at 24 px), no text inside glyphs except monograms of two letters or fewer, and similar ink (target 0.22–0.36)
