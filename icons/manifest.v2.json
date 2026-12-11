@@ -13,9 +13,9 @@
     "width": 256
   },
   "glyphSprite": {
-    "file": "icons/glyphs.eafd44f9.svg"
+    "file": "icons/glyphs.3d243384.svg"
   },
-  "hash": "c20059a0",
+  "hash": "e28e5429",
   "icons": {
     "alt": {
       "bbox": [
@@ -931,13 +931,23 @@
       "tintRole": "brand"
     },
     "quoin--quoin": {
+      "bbox": [
+        0.1752,
+        0.1752,
+        0.6504,
+        0.6504
+      ],
       "checkedAt": "2026-12-10T06:00:07.968Z",
       "favicon": {
         "x": 640,
         "y": 384
       },
-      "glyph": null,
+      "glyph": {
+        "symbol": "g-quoin--quoin"
+      },
       "hash": "071493540fb556f4e22b435e9c10fd70d9b8d51efeceb2de22abd2eb44a862ce",
+      "ink": 0.2477,
+      "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
@@ -956,13 +966,23 @@
       "tintRole": "brand"
     },
     "quoin--seam": {
+      "bbox": [
+        0.2128,
+        0.1816,
+        0.5816,
+        0.644
+      ],
       "checkedAt": "2026-12-10T06:00:07.968Z",
       "favicon": {
         "x": 768,
         "y": 384
       },
-      "glyph": null,
+      "glyph": {
+        "symbol": "g-quoin--seam"
+      },
       "hash": "a31342197fab6757d3d7cff1b90dd4cf85c8f4e49f7ae5fa52988c9cbaf9911f",
+      "ink": 0.1171,
+      "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
@@ -1299,13 +1319,23 @@
       "tintRole": "brand"
     },
     "typing--tarq": {
+      "bbox": [
+        0.1752,
+        0.404,
+        0.6504,
+        0.192
+      ],
       "checkedAt": "2026-12-10T06:00:07.968Z",
       "favicon": {
         "x": 256,
         "y": 640
       },
-      "glyph": null,
+      "glyph": {
+        "symbol": "g-typing--tarq"
+      },
       "hash": "0bb9a107d99da108b10137d7fcab4b2ba47416d7a607fe599153c93199eaa8c0",
+      "ink": 0.1165,
+      "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
