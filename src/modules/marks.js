@@ -220,9 +220,28 @@ const iconEntry = (key) => {
   return e && typeof e === 'object' ? e : null;
 };
 const cellRef = (a, pos, atlas) => (a && pos && Number.isInteger(pos.x) && Number.isInteger(pos.y) && pos.x >= 0 && pos.y >= 0 && pos.x < a.width && pos.y < a.height ? { atlas, c: pos.x / a.cell, r: pos.y / a.cell, sig: `${atlas}:${pos.x},${pos.y}` } : null);
+const GLYPH_REF_BOX = 0.8125;
+const GLYPH_TARGET_INK = 0.29;
+const GLYPH_SCALE_MIN = 0.86;
+const GLYPH_SCALE_MAX = 1.14;
+const GLYPH_BOX_SAMPLES = 5;
+const glyphBoxOf = (m) => {
+  const sides = Object.values(m.icons)
+    .map((e) => (e && e.glyph && Array.isArray(e.bbox) ? Math.max(e.bbox[2], e.bbox[3]) : 0))
+    .filter((side) => side > 0 && side <= 1)
+    .sort((a, b) => a - b);
+  return sides.length >= GLYPH_BOX_SAMPLES ? sides[sides.length >> 1] : GLYPH_REF_BOX;
+};
+let glyphBoxMemo = { manifest: null, box: GLYPH_REF_BOX };
+const glyphBox = () => {
+  if (glyphBoxMemo.manifest !== iconManifest) glyphBoxMemo = { manifest: iconManifest, box: glyphBoxOf(iconManifest) };
+  return glyphBoxMemo.box;
+};
 const glyphScaleOf = (e) => {
   const ink = typeof e.ink === 'number' ? e.ink : 0;
-  return ink > 0 && ink <= 1 ? Math.round(Math.min(1.425, Math.max(1.075, Math.sqrt(0.29 / ink))) * 100) / 100 : null;
+  if (!(ink > 0 && ink <= 1)) return null;
+  const fit = GLYPH_REF_BOX / glyphBox();
+  return Math.round(Math.min(GLYPH_SCALE_MAX * fit, Math.max(GLYPH_SCALE_MIN * fit, Math.sqrt(GLYPH_TARGET_INK / ink))) * 100) / 100;
 };
 const syncGlyphScale = (node, scale) => {
   const next = scale ? String(scale) : '';

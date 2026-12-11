@@ -9,8 +9,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const results = [];
 const record = (name, pass, detail) => { results.push({ name, pass, detail }); };
 
-const open = async (browser, base, { view = 'icons', lang = 'en', width = 1280, height = 900, tab = 'core', zen = '0', reduced = false } = {}) => {
+const open = async (browser, base, { view = 'icons', lang = 'en', width = 1280, height = 900, tab = 'core', zen = '0', reduced = false, manifest = null } = {}) => {
   const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  if (manifest) {
+    await ctx.route('**/icons/manifest.v2.json*', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, json: manifest(await res.json()) });
+    });
+  }
   await ctx.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => 8 });
     Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 8 });
@@ -330,10 +336,7 @@ const closedPlate = (browser, base) => async () => {
   record('icons view: a closed plate keeps its panel at full strength, dims only its icons, labels and caption, and shows a Closed tag', bad.length === 0, bad);
 };
 
-const opticalSizing = (browser, base) => async () => {
-  const { ctx, page } = await open(browser, base, { view: 'icons', tab: 'core' });
-  const manifest = await page.evaluate(() => fetch('icons/manifest.v2.json', { cache: 'no-store' }).then((r) => r.json()));
-  const wanted = (ink) => (ink > 0 && ink <= 1 ? Math.round(Math.min(1.425, Math.max(1.075, Math.sqrt(0.29 / ink))) * 100) / 100 : 1);
+const glyphMarks = async (page, manifest) => {
   const bySig = new Map();
   for (const [key, e] of Object.entries(manifest.icons)) {
     const g = e.glyph;
@@ -354,6 +357,21 @@ const opticalSizing = (browser, base) => async () => {
       if (key && typeof manifest.icons[key].ink === 'number') marks.set(key, { key, ...row });
     }
   }
+  return marks;
+};
+
+const fetchManifest = (page) => page.evaluate(() => fetch('icons/manifest.v2.json', { cache: 'no-store' }).then((r) => r.json()));
+
+const opticalSizing = (browser, base) => async () => {
+  const { ctx, page } = await open(browser, base, { view: 'icons', tab: 'core' });
+  const manifest = await fetchManifest(page);
+  const boxOf = (m) => {
+    const sides = Object.values(m.icons).filter((e) => e.glyph && Array.isArray(e.bbox)).map((e) => Math.max(e.bbox[2], e.bbox[3])).filter((side) => side > 0 && side <= 1).sort((a, b) => a - b);
+    return sides.length >= 5 ? sides[sides.length >> 1] : 0.8125;
+  };
+  const fit = 0.8125 / boxOf(manifest);
+  const wanted = (ink) => (ink > 0 && ink <= 1 ? Math.round(Math.min(1.14 * fit, Math.max(0.86 * fit, Math.sqrt(0.29 / ink))) * 100) / 100 : 1);
+  const marks = await glyphMarks(page, manifest);
   const cv = (a) => {
     const mean = a.reduce((x, y) => x + y, 0) / a.length;
     return Math.sqrt(a.reduce((x, y) => x + (y - mean) ** 2, 0) / a.length) / mean;
@@ -362,7 +380,7 @@ const opticalSizing = (browser, base) => async () => {
   const scaled = all.filter((m) => m.scale !== 1);
   record('optical sizing: at least 25 glyph marks render at a scale other than 1', scaled.length >= 25, { marks: all.length, scaled: scaled.length });
   const off = all.filter((m) => Math.abs(m.scale - wanted(manifest.icons[m.key].ink)) > 0.005).map((m) => ({ key: m.key, scale: m.scale, want: wanted(manifest.icons[m.key].ink) }));
-  record('optical sizing: every rendered scale is the clamped square root of 0.29 over the manifest ink', off.length === 0 && all.length > 0, off.slice(0, 5));
+  record('optical sizing: every rendered scale is the clamped square root of 0.29 over the manifest ink, fitted to the measured glyph box', off.length === 0 && all.length > 0, off.slice(0, 5));
   const shown = all.filter((m) => m.shown);
   const after = cv(shown.map((m) => manifest.icons[m.key].ink * m.w * m.h));
   const before = cv(shown.map((m) => manifest.icons[m.key].ink * (m.w / m.scale) * (m.h / m.scale)));
@@ -370,10 +388,27 @@ const opticalSizing = (browser, base) => async () => {
   await ctx.close();
 };
 
+const opticalBox = (browser, base) => async () => {
+  const grow = 1.25;
+  const first = await open(browser, base, { view: 'icons', tab: 'core' });
+  const manifest = await fetchManifest(first.page);
+  const reference = await glyphMarks(first.page, manifest);
+  await first.ctx.close();
+  const enlarge = (m) => ({ ...m, icons: Object.fromEntries(Object.entries(m.icons).map(([key, e]) => [key, Array.isArray(e.bbox) && typeof e.ink === 'number' ? { ...e, bbox: e.bbox.map((v) => Math.min(1, v * grow)), ink: Math.min(1, e.ink * grow * grow) } : e])) });
+  const second = await open(browser, base, { view: 'icons', tab: 'core', manifest: enlarge });
+  const larger = await glyphMarks(second.page, enlarge(manifest));
+  await second.ctx.close();
+  const off = [...reference.values()].filter((m) => {
+    const other = larger.get(m.key);
+    return !other || Math.abs(other.scale * grow - m.scale) > 0.02;
+  }).map((m) => ({ key: m.key, scale: m.scale, larger: larger.get(m.key) && larger.get(m.key).scale }));
+  record('optical sizing: glyphs exported in a box 1.25 times larger render 1.25 times smaller, so their painted size does not change', reference.size >= 25 && larger.size === reference.size && off.length === 0, { marks: reference.size, off: off.slice(0, 5) });
+};
+
 const main = async () => {
   const server = await startServer(siteRoot(root));
   const browser = await launchBrowser();
-  const steps = [popIn, noSnap, rowsCentred, ghostGone, rapid, reduced, narrow, spacing, closedPlate, opticalSizing].map((make) => ({ name: make.name, run: make(browser, server.base) }));
+  const steps = [popIn, noSnap, rowsCentred, ghostGone, rapid, reduced, narrow, spacing, closedPlate, opticalSizing, opticalBox].map((make) => ({ name: make.name, run: make(browser, server.base) }));
   for (const step of steps) {
     try { await step.run(); } catch (e) { record(step.name, false, { error: String(e.message || e).slice(0, 240) }); }
   }
