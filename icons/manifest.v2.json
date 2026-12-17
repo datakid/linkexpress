@@ -1,11 +1,11 @@
 {
   "atlas": {
     "cell": 128,
-    "file": "icons/atlas.6e093d2b.webp",
+    "file": "icons/atlas.e177431b.webp",
     "height": 768,
     "width": 896
   },
-  "generatedAt": "2026-12-10T06:00:24.270Z",
+  "generatedAt": "2026-12-17T22:56:48.831Z",
   "glyphAtlas": {
     "cell": 128,
     "file": "icons/glyph-atlas.a81a14a5.webp",
@@ -13,9 +13,9 @@
     "width": 256
   },
   "glyphSprite": {
-    "file": "icons/glyphs.3d243384.svg"
+    "file": "icons/glyphs.e54da33d.svg"
   },
-  "hash": "e28e5429",
+  "hash": "554ebfcd",
   "icons": {
     "alt": {
       "bbox": [
@@ -24,7 +24,7 @@
         0.599,
         0.6354
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 0
@@ -59,7 +59,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 0
@@ -67,23 +67,23 @@
       "glyph": {
         "symbol": "g-criteria-builder--meridian"
       },
-      "hash": "a2ee6180d4334375c01ba3760408301a15b7bfab7be3261fa6ba3ebc89e4fc11",
-      "ink": 0.1204,
+      "hash": "6a16690d1d5d81eea07e09077672a95e94ee2461879f034301566c2e1cc0aede",
+      "ink": 0.2017,
       "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#998ab1",
-        "#d6cbea",
-        "#483a5d"
+        "#957deb",
+        "#d1c9ff",
+        "#45327c"
       ],
       "status": "found",
       "tint": [
-        "#9773a9",
-        "#b7a4d3",
-        "#613561"
+        "#957deb",
+        "#b1b7fd",
+        "#65418a"
       ],
       "tintRole": "brand"
     },
@@ -94,7 +94,7 @@
         0.5781,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 0
@@ -116,20 +116,20 @@
       ],
       "status": "found",
       "tint": [
-        "#9a82d0",
-        "#b9b6f2",
-        "#694084"
+        "#a27ac4",
+        "#bfaeea",
+        "#6e3977"
       ],
       "tintRole": "brand"
     },
     "dafter--dafter": {
       "bbox": [
-        0.2396,
+        0.276,
         0.1771,
-        0.5156,
+        0.401,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 0
@@ -137,23 +137,23 @@
       "glyph": {
         "symbol": "g-dafter--dafter"
       },
-      "hash": "21f3ebab2ed72523fad91802fec932e4cb437635fdc6e495b541403b7258a08d",
-      "ink": 0.245,
+      "hash": "923b0c8cb2f352ee3aafcfd98ff3cac8f1e03469ff0f0a033fb9dcdc44dea262",
+      "ink": 0.0812,
       "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#698cf0",
-        "#bed0fd",
-        "#273c81"
+        "#ce718c",
+        "#ffbccd",
+        "#721e3d"
       ],
       "status": "found",
       "tint": [
-        "#4692ec",
-        "#7bc4fd",
-        "#364f96"
+        "#ce718c",
+        "#eba6c4",
+        "#8b333f"
       ],
       "tintRole": "brand"
     },
@@ -164,7 +164,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 512,
         "y": 0
@@ -186,9 +186,9 @@
       ],
       "status": "found",
       "tint": [
-        "#4f71c0",
-        "#72a1dc",
-        "#2f2f77"
+        "#1a8bcc",
+        "#65bae1",
+        "#0a4786"
       ],
       "tintRole": "authored"
     },
@@ -199,7 +199,7 @@
         0.6458,
         0.4948
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 640,
         "y": 0
@@ -234,7 +234,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 768,
         "y": 0
@@ -264,12 +264,12 @@
     },
     "drug-list--full": {
       "bbox": [
-        0.2552,
+        0.2448,
         0.1771,
-        0.4792,
+        0.5,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 128
@@ -277,22 +277,22 @@
       "glyph": {
         "symbol": "g-drug-list--full"
       },
-      "hash": "c6adfce198e73829ebb31e3efe9ca9c23ae59fce4cfc920647d5ef22b21e202e",
-      "ink": 0.1556,
+      "hash": "fbc8afbf10dbb80bb2b2b1520b2404d8e0eb0f9752d1a67484975a673df39b32",
+      "ink": 0.2059,
       "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#8c80ee",
+        "#8b80ef",
         "#cccbfe",
         "#3f347e"
       ],
       "status": "found",
       "tint": [
-        "#8c80ee",
-        "#abb9fe",
+        "#8b80ef",
+        "#aab9fe",
         "#5f438e"
       ],
       "tintRole": "brand"
@@ -304,7 +304,7 @@
         0.5625,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 128
@@ -339,7 +339,7 @@
         0.6458,
         0.4896
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 128
@@ -374,7 +374,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 128
@@ -396,9 +396,9 @@
       ],
       "status": "found",
       "tint": [
-        "#b27935",
-        "#d9a580",
-        "#624500"
+        "#d17467",
+        "#f2a6a8",
+        "#8a3915"
       ],
       "tintRole": "brand"
     },
@@ -409,7 +409,7 @@
         0.6094,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 512,
         "y": 128
@@ -444,7 +444,7 @@
         0.6042,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 640,
         "y": 128
@@ -469,9 +469,9 @@
       ],
       "status": "found",
       "tint": [
-        "#4380a9",
-        "#74acc7",
-        "#17406d"
+        "#547bae",
+        "#7ea9cd",
+        "#2b3b6e"
       ],
       "tintRole": "authored"
     },
@@ -482,7 +482,7 @@
         0.6458,
         0.4896
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 768,
         "y": 128
@@ -517,7 +517,7 @@
         0.4427,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 256
@@ -552,7 +552,7 @@
         0.4792,
         0.6406
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 256
@@ -574,9 +574,9 @@
       ],
       "status": "found",
       "tint": [
-        "#cb6b88",
-        "#e9a0c1",
-        "#872f3c"
+        "#b95c7e",
+        "#d691b5",
+        "#761f33"
       ],
       "tintRole": "authored"
     },
@@ -587,7 +587,7 @@
         0.5885,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 256
@@ -622,7 +622,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 256
@@ -644,9 +644,9 @@
       ],
       "status": "found",
       "tint": [
-        "#c28155",
-        "#e8af97",
-        "#784909"
+        "#bd8454",
+        "#e4b196",
+        "#754b02"
       ],
       "tintRole": "brand"
     },
@@ -657,7 +657,7 @@
         0.5625,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 512,
         "y": 256
@@ -679,9 +679,9 @@
       ],
       "status": "found",
       "tint": [
-        "#c75e60",
-        "#e593a0",
-        "#7b2816"
+        "#c2616b",
+        "#e195a7",
+        "#7c2620"
       ],
       "tintRole": "brand"
     },
@@ -692,7 +692,7 @@
         0.474,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 640,
         "y": 256
@@ -727,7 +727,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 768,
         "y": 256
@@ -757,12 +757,12 @@
     },
     "prep--floe": {
       "bbox": [
-        0.1823,
+        0.1875,
         0.1771,
-        0.6406,
-        0.6458
+        0.6354,
+        0.6354
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 384
@@ -770,34 +770,34 @@
       "glyph": {
         "symbol": "g-prep--floe"
       },
-      "hash": "8f460bd179ca5f6447fc774dd16ad5288cca4a4be664cec8cc8726acb2d2534f",
-      "ink": 0.2891,
+      "hash": "45fc3474e5aabf6b7ceb32a746b9940e26e133d9f206922433e5f98188aaa576",
+      "ink": 0.283,
       "layers": 2,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#c1805c",
-        "#f8c4a9",
-        "#693008"
+        "#bf825f",
+        "#f5c5ab",
+        "#67310d"
       ],
       "status": "found",
       "tint": [
-        "#a67943",
-        "#d0a482",
-        "#5c4304"
+        "#c87972",
+        "#eaaaaf",
+        "#833f29"
       ],
       "tintRole": "brand"
     },
     "prep--prep": {
       "bbox": [
         0.1771,
-        0.1823,
+        0.1927,
         0.6458,
-        0.599
+        0.5729
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 384
@@ -805,23 +805,23 @@
       "glyph": {
         "symbol": "g-prep--prep"
       },
-      "hash": "c272c0264d03b92a49d303524d6fda9bcdfbb958ba4e811b894136e6bbb45300",
-      "ink": 0.1544,
+      "hash": "9827ea6e54a0cb27d369fcae602e256934431042cd411934374e5ce4b48378bb",
+      "ink": 0.1567,
       "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#e36462",
-        "#ffbeba",
-        "#751f22"
+        "#e36559",
+        "#ffbfb6",
+        "#75201a"
       ],
       "status": "found",
       "tint": [
-        "#e06281",
-        "#f7a0c0",
-        "#8c3438"
+        "#e26273",
+        "#f99fb6",
+        "#8c352e"
       ],
       "tintRole": "brand"
     },
@@ -832,7 +832,7 @@
         0.6458,
         0.5417
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 384
@@ -867,7 +867,7 @@
         0.6458,
         0.5208
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 384
@@ -889,9 +889,9 @@
       ],
       "status": "found",
       "tint": [
-        "#d5761e",
-        "#f9a781",
-        "#764a06"
+        "#cc5d39",
+        "#eb9288",
+        "#703505"
       ],
       "tintRole": "brand"
     },
@@ -902,7 +902,7 @@
         0.6406,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 512,
         "y": 384
@@ -924,9 +924,9 @@
       ],
       "status": "found",
       "tint": [
-        "#c65d66",
-        "#e493a4",
-        "#7b261d"
+        "#c45e6c",
+        "#e393a8",
+        "#7b2522"
       ],
       "tintRole": "brand"
     },
@@ -937,7 +937,7 @@
         0.6504,
         0.6504
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 640,
         "y": 384
@@ -972,7 +972,7 @@
         0.5816,
         0.644
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 768,
         "y": 384
@@ -994,9 +994,9 @@
       ],
       "status": "found",
       "tint": [
-        "#c87977",
-        "#e9aab2",
-        "#833e2d"
+        "#b17157",
+        "#d79e93",
+        "#6c390d"
       ],
       "tintRole": "brand"
     },
@@ -1007,7 +1007,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 512
@@ -1029,20 +1029,20 @@
       ],
       "status": "found",
       "tint": [
-        "#de6a56",
-        "#fca09f",
-        "#893a0f"
+        "#bd6c02",
+        "#e39a70",
+        "#604008"
       ],
       "tintRole": "brand"
     },
     "roi--full": {
       "bbox": [
-        0.2292,
         0.1771,
-        0.5729,
+        0.1771,
+        0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 512
@@ -1050,23 +1050,23 @@
       "glyph": {
         "symbol": "g-roi--full"
       },
-      "hash": "421ec0f8403ef408553dada0eee845a40fb00b5e2e921abeafe46291c5a1c99e",
-      "ink": 0.082,
+      "hash": "a6d3da6a163b8e6482f5a46bee0819e1a0bd8727b6fbebf2dd1710120447bbc3",
+      "ink": 0.0773,
       "layers": 1,
       "locked": false,
       "palette": null,
       "seed": "1f2e3d4c",
       "shape": "default",
       "sourceTint": [
-        "#cf7756",
-        "#fdc1ab",
-        "#722602"
+        "#ca7a5b",
+        "#fcc2ab",
+        "#702904"
       ],
       "status": "found",
       "tint": [
-        "#c2663e",
-        "#e39888",
-        "#6d3804"
+        "#c48149",
+        "#ecae8e",
+        "#754b03"
       ],
       "tintRole": "brand"
     },
@@ -1077,7 +1077,7 @@
         0.6458,
         0.5104
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 512
@@ -1112,7 +1112,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 512
@@ -1147,7 +1147,7 @@
         0.6458,
         0.5469
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 512,
         "y": 512
@@ -1182,7 +1182,7 @@
         0.5417,
         0.3958
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 640,
         "y": 512
@@ -1207,9 +1207,9 @@
       ],
       "status": "found",
       "tint": [
-        "#7683be",
-        "#9bb3e0",
-        "#494279"
+        "#848dc9",
+        "#a9bdec",
+        "#554b83"
       ],
       "tintRole": "brand"
     },
@@ -1220,7 +1220,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 768,
         "y": 512
@@ -1255,7 +1255,7 @@
         0.6458,
         0.5677
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 0,
         "y": 640
@@ -1277,8 +1277,8 @@
       ],
       "status": "found",
       "tint": [
-        "#c2672e",
-        "#e5987f",
+        "#c66423",
+        "#ea957a",
         "#693b02"
       ],
       "tintRole": "brand"
@@ -1290,7 +1290,7 @@
         0.6458,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 128,
         "y": 640
@@ -1312,9 +1312,9 @@
       ],
       "status": "found",
       "tint": [
-        "#b48920",
-        "#e1b376",
-        "#625304"
+        "#ae770e",
+        "#d8a16d",
+        "#594503"
       ],
       "tintRole": "brand"
     },
@@ -1325,7 +1325,7 @@
         0.6504,
         0.192
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 256,
         "y": 640
@@ -1347,9 +1347,9 @@
       ],
       "status": "found",
       "tint": [
-        "#de6c4c",
-        "#fda299",
-        "#863e08"
+        "#e26845",
+        "#fda199",
+        "#863e07"
       ],
       "tintRole": "brand"
     },
@@ -1360,7 +1360,7 @@
         0.3646,
         0.6458
       ],
-      "checkedAt": "2026-12-10T06:00:07.968Z",
+      "checkedAt": "2026-12-17T22:56:42.346Z",
       "favicon": {
         "x": 384,
         "y": 640
