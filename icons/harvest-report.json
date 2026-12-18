@@ -1,0 +1,864 @@
+{
+  "adjusted": [
+    "quoin--seam",
+    "typing--platen"
+  ],
+  "atlas": {
+    "atlasBytes": 106760,
+    "atlasMode": "lossy-q90",
+    "cell": 128,
+    "cellDefaulted": false,
+    "count": 39,
+    "glyphAtlasBytes": 6126,
+    "glyphAtlasMode": "lossless",
+    "rejectedGlyphs": 2,
+    "spriteBytes": 26007,
+    "spriteGzip": 10245,
+    "symbols": 36
+  },
+  "colour": {
+    "contrastFlagged": [],
+    "contrastNudged": [],
+    "groups": [],
+    "mode": "separate",
+    "seed": "1f2e3d4c",
+    "tightGroups": [
+      "quoin--seam"
+    ]
+  },
+  "defaults": [],
+  "gate": {
+    "failures": [],
+    "ok": true
+  },
+  "generatedAt": "2026-12-18T07:03:13.678Z",
+  "items": [
+    {
+      "closed": true,
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "ledger-form--tally",
+      "status": "found",
+      "tint": [
+        "#ce6159",
+        "#ed969c",
+        "#7f2d0e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://slippery-form-2-2.vercel.app/",
+      "why": null
+    },
+    {
+      "closed": true,
+      "glyph": "atlas",
+      "harvest": "skipped",
+      "key": "ledger-form--folio",
+      "status": "found",
+      "tint": [
+        "#547bae",
+        "#7ea9cd",
+        "#2b3b6e"
+      ],
+      "trace": null,
+      "url": "https://slippery-form.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "parser",
+      "status": "found",
+      "tint": [
+        "#c96cb2",
+        "#e3a5e4",
+        "#84345e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://lx-parser.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "workspace",
+      "status": "found",
+      "tint": [
+        "#c87f21",
+        "#efac7e",
+        "#6f4e07"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://desktop-ru4x.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "drug-list--free",
+      "status": "found",
+      "tint": [
+        "#de6e39",
+        "#fca390",
+        "#804307"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://searchbar-five-beta.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "drug-list--full",
+      "status": "found",
+      "tint": [
+        "#8b80ef",
+        "#aab9fe",
+        "#5f438e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://lx-search-kappa.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "paid-calculator--calc",
+      "status": "found",
+      "tint": [
+        "#7d8ec8",
+        "#a2bdea",
+        "#4f4c84"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://newlist-eta.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "paid-calculator--daleel",
+      "status": "found",
+      "tint": [
+        "#b95c7e",
+        "#d691b5",
+        "#761f33"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://460-prices.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "protocols",
+      "status": "found",
+      "tint": [
+        "#b76f41",
+        "#dd9c84",
+        "#673d08"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://strong-snickerdoodle-02a92f.netlify.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "index-builder",
+      "status": "found",
+      "tint": [
+        "#499e87",
+        "#8fc6aa",
+        "#015d56"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://lx-index.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "dafter--dafter",
+      "status": "found",
+      "tint": [
+        "#ce718c",
+        "#eba6c4",
+        "#8b333f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://daftar-psi-two.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "dafter--materia",
+      "status": "found",
+      "tint": [
+        "#1a8bcc",
+        "#65bae1",
+        "#0a4786"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://meterial-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "id-dates--id",
+      "status": "found",
+      "tint": [
+        "#d17467",
+        "#f2a6a8",
+        "#8a3915"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://lx-id.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "id-dates--contacts",
+      "status": "found",
+      "tint": [
+        "#e1627e",
+        "#f7a0be",
+        "#8c3436"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://contact-flow-web-orpin.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "roi--express",
+      "status": "found",
+      "tint": [
+        "#bd6c02",
+        "#e39a70",
+        "#604008"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://roi-calc-express.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "roi--full",
+      "status": "found",
+      "tint": [
+        "#c48149",
+        "#ecae8e",
+        "#754b03"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://roi-calculator-eight-omega.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "atlas",
+      "harvest": "skipped",
+      "key": "survival-mirror",
+      "status": "found",
+      "tint": [
+        "#848dc9",
+        "#a9bdec",
+        "#554b83"
+      ],
+      "trace": null,
+      "url": "https://survival-mirror.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "qisma-mizan--express",
+      "status": "found",
+      "tint": [
+        "#cc5d39",
+        "#eb9288",
+        "#703505"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://m-izan.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "qisma-mizan--full",
+      "status": "found",
+      "tint": [
+        "#c45e6c",
+        "#e393a8",
+        "#7b2522"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://shareholders-coral.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "solver--main",
+      "status": "found",
+      "tint": [
+        "#3a925a",
+        "#88b782",
+        "#0a4f39"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://perfect-cell-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "solver--alt",
+      "status": "found",
+      "tint": [
+        "#449a84",
+        "#8ac2a7",
+        "#095853"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://solver-clone.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "plan-maker--express",
+      "status": "found",
+      "tint": [
+        "#409cae",
+        "#82c7cc",
+        "#095a73"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://rushed-plan.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "plan-maker--full",
+      "status": "found",
+      "tint": [
+        "#b77da5",
+        "#d7aed5",
+        "#7a3f5b"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://plan-maker-tan.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "criteria-builder--meridian",
+      "status": "found",
+      "tint": [
+        "#957deb",
+        "#b1b7fd",
+        "#65418a"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://facilities-demo-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "criteria-builder--rubric",
+      "status": "found",
+      "tint": [
+        "#a27ac4",
+        "#bfaeea",
+        "#6e3977"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://ranking-builder-demo.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "prep--prep",
+      "status": "found",
+      "tint": [
+        "#e26273",
+        "#f99fb6",
+        "#8c352e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://duckbench2.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "prep--floe",
+      "status": "found",
+      "tint": [
+        "#c87972",
+        "#eaaaaf",
+        "#833f29"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://polars-desktop-demo.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "text-tools--weft",
+      "status": "found",
+      "tint": [
+        "#c66423",
+        "#ea957a",
+        "#693b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://data-cleaner-coral.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "text-tools--text",
+      "status": "found",
+      "tint": [
+        "#d57701",
+        "#f8a87e",
+        "#754b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://text-tools-kohl.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "typing--tarq",
+      "status": "found",
+      "tint": [
+        "#e26845",
+        "#fda199",
+        "#863e07"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://typing-practice-wine-eta.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#a7790b",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#916909",
+        "#b68d3c"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "typing--platen",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#ae770e",
+        "#d8a16d",
+        "#594503"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 315,
+        "iou": 0.955,
+        "reason": null,
+        "stroke": 9.22
+      },
+      "url": "https://platen-five.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "pharmacy-tools--pillbug",
+      "status": "found",
+      "tint": [
+        "#c2616b",
+        "#e195a7",
+        "#7c2620"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://pillbug.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "pharmacy-tools--bugvert",
+      "status": "found",
+      "tint": [
+        "#bd8454",
+        "#e4b196",
+        "#754b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://bugvert.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "quoin--quoin",
+      "status": "found",
+      "tint": [
+        "#4d9f86",
+        "#92c7aa",
+        "#075e56"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://power-query-manager.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c68e73",
+      "attempts": [
+        {
+          "href": "https://seam-pink.vercel.app/brand/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": null,
+      "gradient": [
+        "#212334",
+        "#c68e73"
+      ],
+      "harvest": "found",
+      "key": "quoin--seam",
+      "source": {
+        "href": "https://seam-pink.vercel.app/brand/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#b17157",
+        "#d79e93",
+        "#6c390d"
+      ],
+      "trace": null,
+      "url": "https://seam-pink.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "draw",
+      "status": "found",
+      "tint": [
+        "#b062c2",
+        "#c69ee7",
+        "#6f2d67"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://draw-gold.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "alt",
+      "status": "found",
+      "tint": [
+        "#5276a9",
+        "#7ba3c8",
+        "#293669"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://alt-app-lanucher.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "harvest",
+      "status": "found",
+      "tint": [
+        "#579f7d",
+        "#99c6a2",
+        "#065f4f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://harvest-studio-phi.vercel.app/",
+      "why": null
+    },
+    {
+      "glyph": "symbol",
+      "harvest": "skipped",
+      "key": "store",
+      "status": "found",
+      "tint": [
+        "#309084",
+        "#7ab8a4",
+        "#014e4f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 0,
+        "iou": 1,
+        "reason": null
+      },
+      "url": "https://static-store-fr76.vercel.app/#/polars-desktop-demo",
+      "why": null
+    }
+  ],
+  "missing": [],
+  "polish": {
+    "contrastFlags": 0,
+    "glyphTiles": 3,
+    "rasterFallbacks": 2,
+    "rounded": 1,
+    "safeArea": 0.333,
+    "similarPairs": 8,
+    "strokeRetraced": [],
+    "tiles": 39
+  },
+  "profile": "launcher",
+  "similarPalette": [
+    "ledger-form--tally",
+    "workspace",
+    "drug-list--free",
+    "index-builder",
+    "id-dates--id",
+    "id-dates--contacts",
+    "roi--express",
+    "roi--full",
+    "qisma-mizan--express",
+    "qisma-mizan--full",
+    "solver--alt",
+    "prep--prep",
+    "prep--floe",
+    "text-tools--weft",
+    "text-tools--text",
+    "typing--tarq",
+    "typing--platen",
+    "pharmacy-tools--pillbug",
+    "pharmacy-tools--bugvert",
+    "quoin--quoin",
+    "harvest",
+    "store"
+  ],
+  "summary": {
+    "blocked": 0,
+    "default": 0,
+    "found": 39,
+    "notfound": 0,
+    "override": 0,
+    "skipped": 37,
+    "stale": 0,
+    "total": 39
+  },
+  "target": "v4",
+  "thresholds": {
+    "dHashMaxHamming": 6,
+    "deltaEOklabMax": 0.03,
+    "minOtherApps": 2,
+    "minTintSeparation": 0.04
+  },
+  "unused": [],
+  "v4": {
+    "conformed": [
+      "typing--platen",
+      "quoin--seam"
+    ],
+    "nonConforming": []
+  }
+}
