@@ -1,0 +1,1740 @@
+{
+  "adjusted": [
+    "criteria-builder--rubric",
+    "dafter--materia",
+    "id-dates--contacts",
+    "id-dates--id",
+    "ledger-form--folio",
+    "ledger-form--tally",
+    "paid-calculator--daleel",
+    "pharmacy-tools--bugvert",
+    "pharmacy-tools--pillbug",
+    "prep--floe",
+    "prep--prep",
+    "protocols",
+    "qisma-mizan--express",
+    "qisma-mizan--full",
+    "quoin--seam",
+    "roi--express",
+    "roi--full",
+    "solver--alt",
+    "solver--main",
+    "store",
+    "survival-mirror",
+    "text-tools--text",
+    "text-tools--weft",
+    "typing--platen",
+    "typing--tarq",
+    "workspace"
+  ],
+  "atlas": {
+    "atlasBytes": 108046,
+    "atlasMode": "lossy-q90",
+    "cell": 128,
+    "cellDefaulted": false,
+    "count": 39,
+    "glyphAtlasBytes": 6126,
+    "glyphAtlasMode": "lossless",
+    "rejectedGlyphs": 2,
+    "spriteBytes": 25349,
+    "spriteGzip": 9998,
+    "symbols": 34
+  },
+  "colour": {
+    "contrastFlagged": [],
+    "contrastNudged": [],
+    "groups": [],
+    "mode": "separate",
+    "seed": "1f2e3d4c",
+    "tightGroups": [
+      "pharmacy-tools--bugvert",
+      "pharmacy-tools--pillbug",
+      "prep--floe",
+      "qisma-mizan--express",
+      "quoin--seam",
+      "roi--express",
+      "text-tools--text",
+      "text-tools--weft"
+    ]
+  },
+  "defaults": [],
+  "gate": {
+    "failures": [],
+    "ok": true
+  },
+  "generatedAt": "2026-12-21T11:47:30.189Z",
+  "items": [
+    {
+      "accent": "#c96442",
+      "attempts": [
+        {
+          "href": "https://slippery-form-2-2.vercel.app/images/apple-touch-icon.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "closed": true,
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#b05638",
+        "#d87a5b"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "ledger-form--tally",
+      "source": {
+        "href": "https://slippery-form-2-2.vercel.app/images/apple-touch-icon.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#ce6159",
+        "#ed969c",
+        "#7f2d0e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1522,
+        "iou": 0.958,
+        "reason": null,
+        "stroke": 9.32
+      },
+      "url": "https://slippery-form-2-2.vercel.app/",
+      "why": null
+    },
+    {
+      "attempts": [
+        {
+          "href": "https://slippery-form.vercel.app/favicon.ico",
+          "reason": null,
+          "status": "used",
+          "type": "ico"
+        }
+      ],
+      "closed": true,
+      "error": null,
+      "glyph": "atlas",
+      "harvest": "found",
+      "key": "ledger-form--folio",
+      "source": {
+        "href": "https://slippery-form.vercel.app/favicon.ico",
+        "type": "ico"
+      },
+      "status": "found",
+      "tint": [
+        "#547bae",
+        "#7ea9cd",
+        "#2b3b6e"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": false,
+        "bytes": 1518,
+        "iou": 0.882,
+        "reason": "trace IoU below 0.95",
+        "stroke": 3.59
+      },
+      "url": "https://slippery-form.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#b1579b",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#994a86",
+        "#c06dab"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "parser",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#c96cb2",
+        "#e3a5e4",
+        "#84345e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1062,
+        "iou": 0.965,
+        "reason": null,
+        "stroke": 13.1
+      },
+      "url": "https://lx-parser.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#ffb01f",
+      "attempts": [
+        {
+          "href": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAA",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#e59f23",
+        "#fecc85"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "workspace",
+      "source": {
+        "href": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAA",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#c87f21",
+        "#efac7e",
+        "#6f4e07"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 132,
+        "iou": 0.989,
+        "reason": null,
+        "retraced": true,
+        "stroke": 24.36,
+        "strokeWas": 24.98
+      },
+      "url": "https://desktop-ru4x.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#e2703a",
+      "attempts": [
+        {
+          "href": "https://searchbar-five-beta.vercel.app/images/icon-256.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c66335",
+        "#ef885a"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "drug-list--free",
+      "source": {
+        "href": "https://searchbar-five-beta.vercel.app/images/icon-256.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#de6e39",
+        "#fca390",
+        "#804307"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 410,
+        "iou": 0.969,
+        "reason": null,
+        "stroke": 13.76
+      },
+      "url": "https://searchbar-five-beta.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#5b38cf",
+      "attempts": [
+        {
+          "href": "https://lx-search-kappa.vercel.app/favicon.svg",
+          "reason": "pinned source",
+          "status": "used",
+          "type": "pinned"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#5b38cf",
+        "#7f5ef4"
+      ],
+      "harvest": "found",
+      "key": "drug-list--full",
+      "source": {
+        "href": "https://lx-search-kappa.vercel.app/favicon.svg",
+        "type": "pinned"
+      },
+      "status": "found",
+      "tint": [
+        "#8b80ef",
+        "#aab9fe",
+        "#5f438e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 509,
+        "iou": 0.978,
+        "reason": null,
+        "stroke": 19.51
+      },
+      "url": "https://lx-search-kappa.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#101529",
+      "attempts": [
+        {
+          "href": "https://newlist-eta.vercel.app/images/lx-icon.jpg",
+          "reason": null,
+          "status": "used",
+          "type": "png"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#050818",
+        "#1e2436"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "paid-calculator--calc",
+      "source": {
+        "href": "https://newlist-eta.vercel.app/images/lx-icon.jpg",
+        "type": "png"
+      },
+      "status": "found",
+      "tint": [
+        "#7d8ec8",
+        "#a2bdea",
+        "#4f4c84"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 804,
+        "iou": 0.961,
+        "reason": null,
+        "retraced": true,
+        "stroke": 8.57,
+        "strokeWas": 8.31
+      },
+      "url": "https://newlist-eta.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c4aa76",
+      "attempts": [
+        {
+          "href": "https://460-prices.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#ae986c",
+        "#d4bd90"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "paid-calculator--daleel",
+      "source": {
+        "href": "https://460-prices.vercel.app/favicon.svg",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#b95c7e",
+        "#d691b5",
+        "#761f33"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": true,
+        "bytes": 746,
+        "iou": 0.966,
+        "reason": null,
+        "stroke": 14.36
+      },
+      "url": "https://460-prices.vercel.app/",
+      "why": null
+    },
+    {
+      "attempts": [
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/apple-touch-icon.png",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/apple-touch-icon-precomposed.png",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/favicon.svg",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/favicon.png",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/icon.png",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/icon.svg",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/logo192.png",
+          "reason": "HTTP 404",
+          "status": "failed",
+          "type": "well-known"
+        },
+        {
+          "href": "https://strong-snickerdoodle-02a92f.netlify.app/favicon.ico",
+          "reason": null,
+          "status": "used",
+          "type": "ico"
+        }
+      ],
+      "error": null,
+      "flags": [
+        "low-res"
+      ],
+      "glyph": "symbol",
+      "harvest": "found",
+      "key": "protocols",
+      "source": {
+        "href": "https://strong-snickerdoodle-02a92f.netlify.app/favicon.ico",
+        "type": "ico"
+      },
+      "status": "found",
+      "tint": [
+        "#b76f41",
+        "#dd9c84",
+        "#673d08"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": true,
+        "bytes": 859,
+        "iou": 0.96,
+        "reason": null,
+        "stroke": 13.51
+      },
+      "url": "https://strong-snickerdoodle-02a92f.netlify.app/",
+      "why": null
+    },
+    {
+      "accent": "#2e5c4f",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#224b3f",
+        "#446c60"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "index-builder",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#499e87",
+        "#8fc6aa",
+        "#015d56"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 693,
+        "iou": 0.979,
+        "reason": null,
+        "stroke": 14.74
+      },
+      "url": "https://lx-index.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#a54c68",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#8e3f58",
+        "#b5627a"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "dafter--dafter",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#ce718c",
+        "#eba6c4",
+        "#8b333f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 585,
+        "iou": 0.974,
+        "reason": null,
+        "retraced": true,
+        "stroke": 8.77,
+        "strokeWas": 8.53
+      },
+      "url": "https://daftar-psi-two.vercel.app/",
+      "why": null
+    },
+    {
+      "attempts": [
+        {
+          "href": "https://meterial-tau.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "harvest": "found",
+      "key": "dafter--materia",
+      "source": {
+        "href": "https://meterial-tau.vercel.app/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#1a8bcc",
+        "#65bae1",
+        "#0a4786"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": true,
+        "bytes": 298,
+        "iou": 0.98,
+        "reason": null,
+        "retraced": true,
+        "stroke": 24.14,
+        "strokeWas": 24.43
+      },
+      "url": "https://meterial-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c37443",
+      "attempts": [
+        {
+          "href": "https://lx-id.vercel.app/images/raqam.svg",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#aa653b",
+        "#d18a5f"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "id-dates--id",
+      "source": {
+        "href": "https://lx-id.vercel.app/images/raqam.svg",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#d17467",
+        "#f2a6a8",
+        "#8a3915"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 755,
+        "iou": 0.984,
+        "reason": null,
+        "stroke": 19.66
+      },
+      "url": "https://lx-id.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#e7664a",
+      "attempts": [
+        {
+          "href": "https://contact-flow-web-orpin.vercel.app/icon-192.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#cb5a41",
+        "#f58065"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "id-dates--contacts",
+      "source": {
+        "href": "https://contact-flow-web-orpin.vercel.app/icon-192.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#e1627e",
+        "#f7a0be",
+        "#8c3436"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 726,
+        "iou": 0.965,
+        "reason": null,
+        "stroke": 11.83
+      },
+      "url": "https://contact-flow-web-orpin.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#d97757",
+      "attempts": [
+        {
+          "href": "data:image/x-icon;base64,AAABAAYAEBAAAAEAIACDAgAAZgAAACAgAAA",
+          "reason": null,
+          "status": "used",
+          "type": "ico"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c0684b",
+        "#e88d6f"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "roi--express",
+      "source": {
+        "href": "data:image/x-icon;base64,AAABAAYAEBAAAAEAIACDAgAAZgAAACAgAAA",
+        "type": "ico"
+      },
+      "status": "found",
+      "tint": [
+        "#bd6c02",
+        "#e39a70",
+        "#604008"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 483,
+        "iou": 0.984,
+        "reason": null,
+        "retraced": true,
+        "stroke": 27.7,
+        "strokeWas": 27.98
+      },
+      "url": "https://roi-calc-express.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#e08d6c",
+      "attempts": [
+        {
+          "href": "https://roi-calculator-eight-omega.vercel.app/images/icon-256.jpg",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c77e61",
+        "#efa385"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "roi--full",
+      "source": {
+        "href": "https://roi-calculator-eight-omega.vercel.app/images/icon-256.jpg",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#c48149",
+        "#ecae8e",
+        "#754b03"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 359,
+        "iou": 0.968,
+        "reason": null,
+        "stroke": 11.35
+      },
+      "url": "https://roi-calculator-eight-omega.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#3c3c53",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "atlas",
+      "gradient": [
+        "#2d2d41",
+        "#4c4c62"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "survival-mirror",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#848dc9",
+        "#a9bdec",
+        "#554b83"
+      ],
+      "trace": {
+        "accepted": false,
+        "bytes": 934,
+        "iou": 0.867,
+        "reason": "trace IoU below 0.95",
+        "stroke": 3.87
+      },
+      "url": "https://survival-mirror.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#cd6846",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#b45a3c",
+        "#dc7e5f"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "qisma-mizan--express",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#cc5d39",
+        "#eb9288",
+        "#703505"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1485,
+        "clean": true,
+        "iou": 0.945,
+        "reason": null,
+        "stroke": 9.31
+      },
+      "url": "https://m-izan.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#d97757",
+      "attempts": [
+        {
+          "href": "https://shareholders-coral.vercel.app/icons/apple-touch-icon.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c0684b",
+        "#e98d6f"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "qisma-mizan--full",
+      "source": {
+        "href": "https://shareholders-coral.vercel.app/icons/apple-touch-icon.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#c45e6c",
+        "#e393a8",
+        "#7b2522"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 323,
+        "iou": 0.986,
+        "reason": null,
+        "retraced": true,
+        "stroke": 32.38,
+        "strokeWas": 32.82
+      },
+      "url": "https://shareholders-coral.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#7ee4c6",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#75ceb4",
+        "#9cf6db"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "solver--main",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#3a925a",
+        "#88b782",
+        "#0a4f39"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 377,
+        "iou": 0.96,
+        "reason": null,
+        "stroke": 16.54
+      },
+      "url": "https://perfect-cell-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#458274",
+      "attempts": [
+        {
+          "href": "https://solver-clone.vercel.app/images/icon-1024.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#3b6f63",
+        "#5f9386"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "solver--alt",
+      "source": {
+        "href": "https://solver-clone.vercel.app/images/icon-1024.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#439a85",
+        "#89c2a7",
+        "#085853"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1168,
+        "iou": 0.952,
+        "reason": null,
+        "retraced": true,
+        "stroke": 8.62,
+        "strokeWas": 8.41
+      },
+      "url": "https://solver-clone.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#3e7e8b",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#356b77",
+        "#598f9b"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "plan-maker--express",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#409cae",
+        "#82c7cc",
+        "#095a73"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 616,
+        "iou": 0.979,
+        "reason": null,
+        "stroke": 20.23
+      },
+      "url": "https://rushed-plan.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#6d4461",
+      "attempts": [
+        {
+          "href": "https://plan-maker-tan.vercel.app/icons/icon-192.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#5a354f",
+        "#7d5671"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "plan-maker--full",
+      "source": {
+        "href": "https://plan-maker-tan.vercel.app/icons/icon-192.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#b77da5",
+        "#d7aed5",
+        "#7a3f5b"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 851,
+        "clean": true,
+        "iou": 0.948,
+        "reason": null,
+        "retraced": true,
+        "stroke": 7.8,
+        "strokeWas": 7.49
+      },
+      "url": "https://plan-maker-tan.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#714bce",
+      "attempts": [
+        {
+          "href": "https://facilities-demo-tau.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#714bce",
+        "#ab8ff3"
+      ],
+      "harvest": "found",
+      "key": "criteria-builder--meridian",
+      "source": {
+        "href": "https://facilities-demo-tau.vercel.app/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#957deb",
+        "#b1b7fd",
+        "#65418a"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 567,
+        "iou": 0.975,
+        "reason": null,
+        "stroke": 13.21
+      },
+      "url": "https://facilities-demo-tau.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#7962ab",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#665392",
+        "#8976b8"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "criteria-builder--rubric",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#a27ac4",
+        "#bfaeea",
+        "#6e3977"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 478,
+        "iou": 0.979,
+        "reason": null,
+        "stroke": 16.35
+      },
+      "url": "https://ranking-builder-demo.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#ee6f62",
+      "attempts": [
+        {
+          "href": "https://duckbench2.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#d36256",
+        "#fd877a"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "prep--prep",
+      "source": {
+        "href": "https://duckbench2.vercel.app/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#e26273",
+        "#f99fb6",
+        "#8c352e"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 586,
+        "iou": 0.971,
+        "reason": null,
+        "stroke": 16.33
+      },
+      "url": "https://duckbench2.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#ebab87",
+      "attempts": [
+        {
+          "href": "https://polars-desktop-demo.vercel.app/images/floe-icon.jpg",
+          "reason": "jpeg touch icon",
+          "status": "rejected",
+          "type": "apple-touch-icon"
+        },
+        {
+          "href": "https://polars-desktop-demo.vercel.app/images/floe-icon.svg",
+          "reason": "preferred svg over jpeg touch icon",
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#d39b7b",
+        "#fbc0a0"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "prep--floe",
+      "source": {
+        "href": "https://polars-desktop-demo.vercel.app/images/floe-icon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#c87972",
+        "#eaaaaf",
+        "#833f29"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1161,
+        "iou": 0.972,
+        "reason": null,
+        "retraced": true,
+        "stroke": 24.18,
+        "strokeWas": 24.24
+      },
+      "url": "https://polars-desktop-demo.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#d97757",
+      "attempts": [
+        {
+          "href": "https://data-cleaner-coral.vercel.app/favicon.svg",
+          "reason": "plain svg, kept the touch icon",
+          "status": "rejected",
+          "type": "svg"
+        },
+        {
+          "href": "https://data-cleaner-coral.vercel.app/images/icon-256.jpg",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c0684b",
+        "#e88d6f"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "text-tools--weft",
+      "source": {
+        "href": "https://data-cleaner-coral.vercel.app/images/icon-256.jpg",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#c66423",
+        "#ea957a",
+        "#693b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 626,
+        "iou": 0.961,
+        "reason": null,
+        "stroke": 12.89
+      },
+      "url": "https://data-cleaner-coral.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c88b17",
+      "attempts": [
+        {
+          "href": "https://text-tools-kohl.vercel.app/icons/sluice-light.svg",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#c88b17",
+        "#e4dbc3"
+      ],
+      "harvest": "found",
+      "key": "text-tools--text",
+      "source": {
+        "href": "https://text-tools-kohl.vercel.app/icons/sluice-light.svg",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#d57701",
+        "#f8a87e",
+        "#754b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1150,
+        "iou": 0.976,
+        "reason": null,
+        "stroke": 15.61
+      },
+      "url": "https://text-tools-kohl.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#b0452b",
+      "attempts": [
+        {
+          "href": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAA",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": null,
+      "gradient": [
+        "#963923",
+        "#be5d46"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "typing--tarq",
+      "source": {
+        "href": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAA",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#e26845",
+        "#fda199",
+        "#863e07"
+      ],
+      "trace": null,
+      "url": "https://typing-practice-wine-eta.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#a7790b",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#916909",
+        "#b68d3c"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "typing--platen",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#ae770e",
+        "#d8a16d",
+        "#594503"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 315,
+        "iou": 0.955,
+        "reason": null,
+        "stroke": 9.22
+      },
+      "url": "https://platen-five.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c76645",
+      "attempts": [
+        {
+          "href": "https://pillbug.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#ae583b",
+        "#d67c5e"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "pharmacy-tools--pillbug",
+      "source": {
+        "href": "https://pillbug.vercel.app/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#c2616b",
+        "#e195a7",
+        "#7c2620"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1317,
+        "iou": 0.971,
+        "reason": null,
+        "stroke": 10.96
+      },
+      "url": "https://pillbug.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#d07e67",
+      "attempts": [
+        {
+          "href": "https://bugvert.vercel.app/images/bugvert.jpg",
+          "reason": null,
+          "status": "used",
+          "type": "png"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#d07e67",
+        "#e19f8a"
+      ],
+      "harvest": "found",
+      "key": "pharmacy-tools--bugvert",
+      "source": {
+        "href": "https://bugvert.vercel.app/images/bugvert.jpg",
+        "type": "png"
+      },
+      "status": "found",
+      "tint": [
+        "#bd8454",
+        "#e4b196",
+        "#754b02"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 1247,
+        "clean": true,
+        "iou": 0.949,
+        "reason": null,
+        "stroke": 11
+      },
+      "url": "https://bugvert.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#538c7a",
+      "attempts": [
+        {
+          "href": "https://power-query-manager.vercel.app/public/apple-touch-icon.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": null,
+      "gradient": [
+        "#477969",
+        "#6b9d8d"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "quoin--quoin",
+      "source": {
+        "href": "https://power-query-manager.vercel.app/public/apple-touch-icon.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#4d9f86",
+        "#92c7aa",
+        "#075e56"
+      ],
+      "trace": null,
+      "url": "https://power-query-manager.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c68e73",
+      "attempts": [
+        {
+          "href": "https://seam-pink.vercel.app/brand/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": null,
+      "gradient": [
+        "#212334",
+        "#c68e73"
+      ],
+      "harvest": "found",
+      "key": "quoin--seam",
+      "source": {
+        "href": "https://seam-pink.vercel.app/brand/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#b17157",
+        "#d79e93",
+        "#6c390d"
+      ],
+      "trace": null,
+      "url": "https://seam-pink.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#cd8c74",
+      "attempts": [
+        {
+          "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#b67b66",
+        "#dda08a"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "draw",
+      "source": {
+        "href": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/sv",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#b062c2",
+        "#c69ee7",
+        "#6f2d67"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": true,
+        "bytes": 1056,
+        "iou": 0.961,
+        "reason": null,
+        "stroke": 10.53
+      },
+      "url": "https://draw-gold.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#c85340",
+      "attempts": [
+        {
+          "href": "https://alt-app-lanucher.vercel.app/icons/apple-touch-180.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#ae4635",
+        "#d76b58"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "alt",
+      "source": {
+        "href": "https://alt-app-lanucher.vercel.app/icons/apple-touch-180.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#5276a9",
+        "#7ba3c8",
+        "#293669"
+      ],
+      "tintSource": "catalogue",
+      "trace": {
+        "accepted": true,
+        "bytes": 1220,
+        "iou": 0.958,
+        "reason": null,
+        "stroke": 11
+      },
+      "url": "https://alt-app-lanucher.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#7f9f8e",
+      "attempts": [
+        {
+          "href": "https://harvest-studio-phi.vercel.app/apple-touch-icon.png",
+          "reason": null,
+          "status": "used",
+          "type": "apple-touch-icon"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#708c7c",
+        "#93b1a1"
+      ],
+      "gradientSynthetic": true,
+      "harvest": "found",
+      "key": "harvest",
+      "source": {
+        "href": "https://harvest-studio-phi.vercel.app/apple-touch-icon.png",
+        "type": "apple-touch-icon"
+      },
+      "status": "found",
+      "tint": [
+        "#579f7d",
+        "#99c6a2",
+        "#065f4f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 307,
+        "iou": 0.977,
+        "reason": null,
+        "stroke": 20.76
+      },
+      "url": "https://harvest-studio-phi.vercel.app/",
+      "why": null
+    },
+    {
+      "accent": "#4a9983",
+      "attempts": [
+        {
+          "href": "https://static-store-fr76.vercel.app/favicon.svg",
+          "reason": null,
+          "status": "used",
+          "type": "svg"
+        }
+      ],
+      "error": null,
+      "glyph": "symbol",
+      "gradient": [
+        "#2f2333",
+        "#4a9983"
+      ],
+      "harvest": "found",
+      "key": "store",
+      "source": {
+        "href": "https://static-store-fr76.vercel.app/favicon.svg",
+        "type": "svg"
+      },
+      "status": "found",
+      "tint": [
+        "#309084",
+        "#7ab8a4",
+        "#014e4f"
+      ],
+      "trace": {
+        "accepted": true,
+        "bytes": 510,
+        "iou": 0.989,
+        "reason": null,
+        "stroke": 16.22
+      },
+      "url": "https://static-store-fr76.vercel.app/#/polars-desktop-demo",
+      "why": null
+    }
+  ],
+  "missing": [],
+  "polish": {
+    "contrastFlags": 0,
+    "glyphTiles": 36,
+    "rasterFallbacks": 2,
+    "rounded": 1,
+    "safeArea": 0.972,
+    "similarPairs": 8,
+    "strokeRetraced": [
+      "dafter--dafter",
+      "dafter--materia",
+      "paid-calculator--calc",
+      "plan-maker--full",
+      "prep--floe",
+      "qisma-mizan--full",
+      "roi--express",
+      "solver--alt",
+      "workspace"
+    ],
+    "tiles": 39
+  },
+  "profile": "launcher",
+  "similarPalette": [
+    "ledger-form--tally",
+    "workspace",
+    "drug-list--free",
+    "index-builder",
+    "id-dates--id",
+    "id-dates--contacts",
+    "roi--express",
+    "roi--full",
+    "qisma-mizan--express",
+    "qisma-mizan--full",
+    "solver--alt",
+    "prep--prep",
+    "prep--floe",
+    "text-tools--weft",
+    "text-tools--text",
+    "typing--tarq",
+    "typing--platen",
+    "pharmacy-tools--pillbug",
+    "pharmacy-tools--bugvert",
+    "quoin--quoin",
+    "harvest",
+    "store"
+  ],
+  "summary": {
+    "blocked": 0,
+    "default": 0,
+    "found": 39,
+    "notfound": 0,
+    "override": 0,
+    "stale": 0,
+    "total": 39
+  },
+  "target": "v4",
+  "thresholds": {
+    "dHashMaxHamming": 6,
+    "deltaEOklabMax": 0.03,
+    "minOtherApps": 2,
+    "minTintSeparation": 0.04
+  },
+  "unused": [],
+  "v4": {
+    "conformed": [
+      "ledger-form--tally",
+      "ledger-form--folio",
+      "parser",
+      "workspace",
+      "drug-list--free",
+      "drug-list--full",
+      "paid-calculator--calc",
+      "paid-calculator--daleel",
+      "protocols",
+      "index-builder",
+      "dafter--dafter",
+      "dafter--materia",
+      "id-dates--id",
+      "id-dates--contacts",
+      "roi--express",
+      "roi--full",
+      "survival-mirror",
+      "qisma-mizan--express",
+      "qisma-mizan--full",
+      "solver--main",
+      "solver--alt",
+      "plan-maker--express",
+      "plan-maker--full",
+      "criteria-builder--meridian",
+      "criteria-builder--rubric",
+      "prep--prep",
+      "prep--floe",
+      "text-tools--weft",
+      "text-tools--text",
+      "typing--tarq",
+      "typing--platen",
+      "pharmacy-tools--pillbug",
+      "pharmacy-tools--bugvert",
+      "quoin--quoin",
+      "quoin--seam",
+      "draw",
+      "alt",
+      "harvest",
+      "store"
+    ],
+    "nonConforming": []
+  }
+}
