@@ -80,7 +80,7 @@
         {
           "id": "plan-maker", "title": { "ar": "الخطة", "en": "Planner" }, "icon": "fa-calendar-days", "gradient": ["#9c6fa8", "#e5c3ef", "#5b2f66"], "isNew": true, "since": "2026-08-30",
           "variants": [
-            { "id": "express", "label": { "ar": "السريع", "en": "Express" }, "url": "https://rushed-plan.vercel.app/", "icon": "fa-bolt" },
+            { "id": "express", "label": { "ar": "مبسّط", "en": "Lite" }, "url": "https://rushed-plan-lite.vercel.app/", "icon": "fa-bolt" },
             { "id": "full", "label": { "ar": "الكامل", "en": "Full" }, "url": "https://plan-maker-tan.vercel.app/", "icon": "fa-sliders" }
           ],
           "defaultVariant": 0
@@ -92,7 +92,9 @@
             { "id": "rubric", "label": { "ar": "سلّم التقييم", "en": "Rubric" }, "url": "https://ranking-builder-demo.vercel.app/", "icon": "fa-ranking-star" }
           ],
           "defaultVariant": 0
-        }
+        },
+        {"id": "randomizer", "title": {"ar": "مولد ارقام عشوائية", "en": "Randomizer"}, "icon": "fa-bolt", "gradient": ["#8b7fd6", "#c4b5fd", "#2e1065"], "isNew": true, "since": "2026-12-31", "url": "https://randomizer-lite.vercel.app/#number"},
+        {"id": "pattern-recognition", "title": {"ar": "أنماط النصوص", "en": "Text Patterns"}, "icon": "fa-magnifying-glass", "gradient": ["#4aa5c5", "#67e8f9", "#083344"], "isNew": true, "since": "2026-12-31", "variants": [{"id": "veritas", "label": {"ar": "فحص", "en": "Veritas"}, "url": "https://pattern-recognition-sooty.vercel.app/", "icon": "fa-magnifying-glass"}, {"id": "icleaner", "label": {"ar": "منظّف", "en": "iCleaner"}, "url": "https://icleaner-woad.vercel.app/", "icon": "fa-magnifying-glass"}, {"id": "icleaner-lite", "label": {"ar": "مبسّط", "en": "Lite"}, "url": "https://icleaner-lite.vercel.app/", "icon": "fa-magnifying-glass"}], "defaultVariant": 0}
       ]
     },
     {
@@ -138,7 +140,25 @@
           ],
           "defaultVariant": 0
         },
-        { "id": "draw", "title": { "ar": "الرسم البياني", "en": "Draw" }, "url": "https://draw-gold.vercel.app/", "icon": "fa-chart-area", "gradient": ["#b45cc9", "#f0aef0", "#5b1a66"], "isNew": true, "since": "2026-09-18" }
+        { "id": "draw", "title": { "ar": "الرسم البياني", "en": "Draw" }, "url": "https://draw-gold.vercel.app/", "icon": "fa-chart-area", "gradient": ["#b45cc9", "#f0aef0", "#5b1a66"], "isNew": true, "since": "2026-09-18" },
+        {"id": "reaction-time", "title": {"ar": "زمن رد الفعل", "en": "Reaction Time"}, "icon": "fa-crosshairs", "gradient": ["#c98a3a", "#fcd34d", "#451a03"], "isNew": true, "since": "2026-12-31", "url": "https://reaction-time-lite.vercel.app/"}
+      ]
+    },
+    {
+      "id": "dev", "label": {"ar": "أدوات المطورين", "en": "Developer"}, "icon": "fa-code", "accent": "#f59e6b", "key": 12,
+      "apps": [
+        {"id": "gitlink", "title": {"ar": "إحصائيات جيتهب", "en": "GitLink"}, "icon": "fa-eye", "gradient": ["#4aa5c5", "#67e8f9", "#083344"], "isNew": true, "since": "2026-12-31", "url": "https://gitlink-gilt.vercel.app/"},
+        {"id": "gitlift", "title": {"ar": "مدير المستودعات", "en": "Git Manager"}, "icon": "fa-box-open", "gradient": ["#8b7fd6", "#c4b5fd", "#2e1065"], "isNew": true, "since": "2026-12-31", "variants": [{"id": "gitlift", "label": {"ar": "جيت ليفت", "en": "GitLift"}, "url": "https://gitlift-five.vercel.app/", "icon": "fa-box-open"}, {"id": "gitpush", "label": {"ar": "جيت بوش", "en": "GitPush"}, "url": "https://gitpush-eight.vercel.app/", "icon": "fa-box-open"}], "defaultVariant": 0},
+        {"id": "one-api", "title": {"ar": "مستعرض الواجهات", "en": "One API"}, "icon": "fa-layer-group", "gradient": ["#c98a3a", "#fcd34d", "#451a03"], "isNew": true, "since": "2026-12-31", "url": "https://one-api-umber-zeta.vercel.app/"},
+        {"id": "vercraft", "title": {"ar": "فيركرافت", "en": "Vercraft"}, "icon": "fa-compass", "gradient": ["#4aa5c5", "#67e8f9", "#083344"], "isNew": true, "since": "2026-12-31", "url": "https://vercraft.vercel.app/"}
+      ]
+    },
+    {
+      "id": "print", "label": {"ar": "الطباعة", "en": "Print"}, "icon": "fa-print", "accent": "#e879a6", "key": 16,
+      "apps": [
+        {"id": "lawha", "title": {"ar": "لوحة", "en": "Lawha"}, "icon": "fa-clone", "gradient": ["#c98a3a", "#fcd34d", "#451a03"], "isNew": true, "since": "2026-12-31", "url": "https://lawha-umber.vercel.app/"},
+        {"id": "thread", "title": {"ar": "خيط", "en": "Thread"}, "icon": "fa-file-lines", "gradient": ["#4aa5c5", "#67e8f9", "#083344"], "isNew": true, "since": "2026-12-31", "url": "https://willowy-centaur-417620.netlify.app/"},
+        {"id": "font-maker", "title": {"ar": "صانع الخطوط", "en": "Font Maker"}, "icon": "fa-font", "gradient": ["#8b7fd6", "#c4b5fd", "#2e1065"], "isNew": true, "since": "2026-12-31", "variants": [{"id": "main", "label": {"ar": "الرئيسي", "en": "Main"}, "url": "https://simple-font-maker.vercel.app/", "icon": "fa-font"}, {"id": "lite", "label": {"ar": "مبسّط", "en": "Lite"}, "url": "https://inkwell-lite.vercel.app/", "icon": "fa-font"}], "defaultVariant": 0}
       ]
     },
     {
