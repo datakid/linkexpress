@@ -1,10 +1,10 @@
 @layer components {
   .app-icon-wrapper .lx-fav.app-icon { filter: none; text-shadow: none; }
-  .card-wide .app-icon-wrapper { --icon-size: clamp(52px, 7.2dvh, 62px); --icon-radius: 15px; }
+  .card-wide .app-icon-wrapper { --icon-size: clamp(52px, 7.2dvh, 62px); }
   .card-wide .app-icon { font-size: clamp(1.3rem, 3dvh, 1.6rem); }
-  .card-hero .app-icon-wrapper { --icon-size: clamp(72px, 9.5dvh, 88px); --icon-radius: 18px; }
+  .card-hero .app-icon-wrapper { --icon-size: clamp(72px, 9.5dvh, 88px); }
   .card-hero .app-icon { font-size: clamp(2rem, 4dvh, 2.4rem); }
-  .card-tall .app-icon-wrapper { --icon-size: clamp(64px, 8.4dvh, 84px); --icon-radius: 17px; }
+  .card-tall .app-icon-wrapper { --icon-size: clamp(64px, 8.4dvh, 84px); }
   .card-tall .app-icon { font-size: clamp(1.7rem, 3.6dvh, 2.2rem); }
   .app-card.status-closed .app-icon-wrapper { opacity: .78; }
   .app-card.status-closed .app-icon-wrapper,
@@ -26,7 +26,6 @@
   ::view-transition-new(.tile)   { animation: lx-tile-in  var(--dur-micro) var(--ease-lux) var(--t-50) both; }
   .app-icon-wrapper {
     --icon-size: clamp(46px, 6.4dvh, 56px);
-    --icon-radius: 13px;
     width: var(--icon-size); height: var(--icon-size);
     display: flex; align-items: center; justify-content: center;
     position: relative; flex-shrink: 0;
@@ -34,13 +33,13 @@
   }
   :root[data-corners] .app-icon-wrapper { border-radius: calc(var(--icon-size) * var(--r-icon)); }
   @media (max-width: 1024px) {
-    .card-hero .app-icon-wrapper { --icon-size: 60px; --icon-radius: 16px; }
+    .card-hero .app-icon-wrapper { --icon-size: 60px; }
     .card-hero .app-icon { font-size: 1.6rem; }
   }
   @media (max-width: 640px) {
-    .card-wide .app-icon-wrapper, .card-hero .app-icon-wrapper, .card-tall .app-icon-wrapper { --icon-size: 60px; --icon-radius: 16px; }
+    .card-wide .app-icon-wrapper, .card-hero .app-icon-wrapper, .card-tall .app-icon-wrapper { --icon-size: 60px; }
     .card-wide .app-icon, .card-hero .app-icon, .card-tall .app-icon { font-size: 1.6rem; }
-    .app-grid .app-card .app-icon-wrapper { --icon-size: var(--card-icon); --icon-radius: 13px; }
+    .app-grid .app-card .app-icon-wrapper { --icon-size: var(--card-icon); }
     .app-grid .app-card .app-icon { font-size: 1.25rem; }
   }
   .app-icon {

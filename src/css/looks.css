@@ -414,7 +414,6 @@
   }
   .app-grid[data-layout="list"] > .app-card--row .row-icon .app-icon-wrapper {
     --icon-size: var(--lx-row-icon);
-    --icon-radius: calc(var(--lx-row-icon) * var(--r-icon, .27));
     position: absolute;
     inset: 0;
     margin: 0;

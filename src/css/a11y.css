@@ -102,7 +102,7 @@
     .palette-scope-indicator { transition: width 0s, transform 0s !important; }
     .controls-pill #refreshToggle.is-spinning svg { animation: none; }
     .spotlight { display: none; }
-    .app-card { --tx: 0 !important; --ty: 0 !important; --tz: 0px !important; --sc: 1 !important; --hov: 0 !important; transform: none !important; translate: none !important; }
+    .app-card { --tx: 0 !important; --ty: 0 !important; --sc: 1 !important; --hov: 0 !important; transform: none !important; translate: none !important; }
     .card-qr:active { scale: none; }
     .container, .site-header { transition: none !important; }
     .tab-btn .label, .tab-btn .label > span { transition: none !important; }

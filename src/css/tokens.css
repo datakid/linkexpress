@@ -171,7 +171,6 @@
 @property --gy { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --tx { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --ty { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --tz { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --sc { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --hov { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tab-accent { syntax: '<color>'; inherits: true; initial-value: #7c9bff; }
@@ -267,7 +266,6 @@
     --glass-3: light-dark(color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--elev-3) 92%, transparent));
     --rim-1: rgb(255 255 255 / .06);
     --rim-2: rgb(255 255 255 / .08);
-    --rim-3: rgb(255 255 255 / .1);
     --rim-k: 1;
     --grain-o: .06;
     --grain-blend: overlay;
@@ -277,12 +275,10 @@
     --border-highlight: light-dark(rgba(20,18,15,0.16), rgba(255,255,255,0.3));
     --text: light-dark(#15130f, #ecebe6);
     --tint: var(--tab-accent);
-    --shadow-soft: light-dark(0 1px 2px rgba(28,25,20,.05), 0 1px 2px rgba(0,0,0,.3)), light-dark(0 10px 28px -14px rgba(28,25,20,.14), 0 10px 30px -14px rgba(0,0,0,.6));
     --shadow-deep: light-dark(0 2px 8px rgba(28,25,20,.07), 0 2px 6px rgba(0,0,0,.34)), light-dark(0 30px 60px -22px rgba(28,25,20,.18), 0 30px 64px -22px rgba(0,0,0,.72));
     --lx-panel-w: min(880px, 94vw);
     --ease-io: cubic-bezier(.65, 0, .35, 1);
     --dur-tap: 70ms;
-    --ease-snap: cubic-bezier(.2, .9, .2, 1);
     --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='0.05'/%3E%3C/svg%3E");
     --ui-font: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Fallback', system-ui, sans-serif;
     --display-font: 'El Messiri', 'El Messiri Fallback', var(--ui-font);
@@ -293,8 +289,6 @@
     --ease-exit: cubic-bezier(0.4, 0, 0.7, 0.2);
     --ease-accel: cubic-bezier(0.4, 0, 1, 1);
     --ease-xfade: cubic-bezier(0.2, 0, 0, 1);
-    --ease-move: var(--ease-smooth);
-    --ease-emphasis: var(--ease-spring);
     --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-spring: cubic-bezier(0.3, 1.25, 0.45, 1);
     --ease-pill: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);

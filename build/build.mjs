@@ -166,7 +166,7 @@ const main = async () => {
   }
   await copyDir(path.join(root, 'fonts'), path.join(dist, 'fonts'));
   await fs.writeFile(path.join(dist, 'links.json'), JSON.stringify(links));
-  for (const f of ['compare.html', 'favicon.ico']) await fs.copyFile(path.join(root, f), path.join(dist, f));
+  await fs.copyFile(path.join(root, 'favicon.ico'), path.join(dist, 'favicon.ico'));
   await fs.copyFile(src('apple-touch-icon.png'), path.join(dist, 'apple-touch-icon.png'));
   await fs.copyFile(src('manifest.webmanifest'), path.join(dist, 'manifest.webmanifest'));
 
