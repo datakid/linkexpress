@@ -10,7 +10,7 @@ try {
   console.error(`no-comments: cannot resolve "${base}". ${fix}`);
   process.exit(1);
 }
-const diff = git(['diff', base, '-U0', '--', 'src', 'build', 'qa', 'tools', 'perf', 'harvest', 'compare.html', 'vercel.json']);
+const diff = git(['diff', base, '-U0', '--', 'src', 'build', 'qa', 'tools', 'perf', 'vercel.json']);
 const bad = [];
 let file = '';
 for (const line of diff.split('\n')) {

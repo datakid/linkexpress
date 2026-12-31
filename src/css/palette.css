@@ -173,7 +173,7 @@
     text-transform: uppercase; display: flex; align-items: center; gap: 0.6rem; letter-spacing: .14em; font-size: .6rem;
   }
   :root:lang(ar) .palette-group-header { letter-spacing: 0; font-size: .72rem; }
-  .palette-item .app-icon-wrapper { --icon-radius: 10px;
+  .palette-item .app-icon-wrapper {
     transform: none; transition: transform var(--dur-fast) var(--ease-spring), translate var(--dur-fast) var(--ease-lux);
     --icon-size: 32px;
   }
@@ -181,7 +181,7 @@
   .palette-detail-slab::after {
     content: ''; position: absolute; inset-inline: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--live-accent) 28%, transparent), transparent);
   }
-  .palette-detail .app-icon-wrapper { --icon-radius: 15px;
+  .palette-detail .app-icon-wrapper {
     --icon-size: 56px;
     transform: scale(1.03); }
   .palette-detail-eyebrow {

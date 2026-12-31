@@ -60,7 +60,7 @@
   #lx-qr::backdrop { background: color-mix(in oklab, var(--bg) 58%, transparent); opacity: 0; transition: opacity var(--mo-qr-out) var(--qr-out), overlay var(--mo-qr-out) allow-discrete, display var(--mo-qr-out) allow-discrete; }
   .qr-grab { display: none; }
   .qr-head { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; column-gap: 12px; padding-block-end: 14px; margin-inline: -2px; border-block-end: 1px solid var(--hairline, var(--border)); }
-  .qr-head-icon .app-icon-wrapper { --icon-size: 36px; --icon-radius: calc(36px * var(--r-icon, .27)); margin: 0; transform: none; }
+  .qr-head-icon .app-icon-wrapper { --icon-size: 36px; margin: 0; transform: none; }
   .qr-head-text { display: flex; flex-direction: column; min-inline-size: 0; }
   .qr-title { font: 600 .94rem/1.35 var(--ui-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .qr-host { font: 400 .75rem/1.4 var(--ui-font); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: start; direction: ltr; unicode-bidi: isolate; }
@@ -102,7 +102,7 @@
   .qr-layer { position: absolute; inset: var(--qr-pad); }
   .qr-svg { display: block; inline-size: 100%; block-size: 100%; }
   .qr-logo { position: absolute; left: 50%; top: 50%; inline-size: calc(var(--qr-logo) * 100%); aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 30%; background: #fbfaf7; box-shadow: 0 0 0 2px #fbfaf7, 0 6px 16px -6px rgba(0,0,0,.4); }
-  .qr-logo .app-icon-wrapper { --icon-size: calc(var(--qr-logo) * (var(--qr-tile) - 2 * var(--qr-pad)) * .8); --icon-radius: calc(var(--icon-size) * var(--r-icon, .27)); margin: 0; transform: none; }
+  .qr-logo .app-icon-wrapper { --icon-size: calc(var(--qr-logo) * (var(--qr-tile) - 2 * var(--qr-pad)) * .8); margin: 0; transform: none; }
   .qr-stage::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 38%; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--tint) 22%, transparent) 62%, color-mix(in oklab, var(--tint) 52%, transparent) 98%, transparent); }
   .qr-fail { block-size: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; color: #5b3a1a; font: 500 .9rem/1.4 var(--ui-font); }
   .qr-fail svg { inline-size: 26px; block-size: 26px; }
