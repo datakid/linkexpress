@@ -3,7 +3,7 @@ import { categories, loadCatalog, refreshCatalog, renderEmptyCatalog } from './c
 import { warmGlyphs } from './marks.js';
 import { assignLang, resolveInitialLang } from './i18n.js';
 import { syncOpenModeUI } from './open.js';
-import { initBarGlow, initMagneticControls, initPointerField } from './pointer-field.js';
+import { initPointerField } from './pointer-field.js';
 import { fitIconLabels } from './views/icons.js';
 import { applyTheme, initThemeControls } from './theme.js';
 import { initOrbs } from './orbs.js';
@@ -87,8 +87,6 @@ const setupInteractions = () => {
   const initialTab = getInitialTab();
   activateTab(initialTab, { pushHash: false, playSound: false, instant: true });
   initPointerField();
-  initMagneticControls();
-  initBarGlow();
   initTabGhost();
   initDebugOverlay();
   syncHeroRestBox();
@@ -129,7 +127,8 @@ const boot = async () => {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+const isBundled = !document.querySelector('script[type="module"]');
+if (isBundled && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch((e) => { if (LX_DEBUG) console.warn(e); });
   });

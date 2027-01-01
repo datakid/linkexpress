@@ -167,7 +167,7 @@ const decodeAtlas = (file) => new Promise((resolve) => {
 const applyAtlas = (m) => {
   const st = document.documentElement.style;
   const a = m.atlas;
-  st.setProperty('--lx-atlas', `url(${a.file})`);
+  st.setProperty('--lx-atlas', `url(${new URL(a.file, document.baseURI).href})`);
   st.setProperty('--an', String(a.width / a.cell));
   st.setProperty('--arows', String(a.height / a.cell));
   st.setProperty('--adx', String(Math.max(1, a.width / a.cell - 1)));
@@ -177,7 +177,7 @@ const applyGlyphAtlas = (m) => {
   if (!m.glyphAtlas) return;
   const st = document.documentElement.style;
   const a = m.glyphAtlas;
-  st.setProperty('--lx-gatlas', `url(${a.file})`);
+  st.setProperty('--lx-gatlas', `url(${new URL(a.file, document.baseURI).href})`);
   st.setProperty('--gn', String(a.width / a.cell));
   st.setProperty('--grows', String(a.height / a.cell));
   st.setProperty('--gdx', String(Math.max(1, a.width / a.cell - 1)));
@@ -303,7 +303,7 @@ const glyphHtml = (m, cls) => {
   const scaleStyle = r.scale ? `--glyph-scale:${r.scale}` : '';
   if (r.sym) {
     const u = `<use href="#${r.sym}"></use>`;
-    return `<svg class="${c}lx-glyph mark-glyph" data-ms="${r.sig}"${scaleStyle ? ` style="${scaleStyle}"` : ''} aria-hidden="true" focusable="false">${u}${u}${u}</svg>`;
+    return `<svg class="${c}lx-glyph mark-glyph" data-ms="${r.sig}"${scaleStyle ? ` style="${scaleStyle}"` : ''} aria-hidden="true" focusable="false">${u}</svg>`;
   }
   return `<span class="${c}lx-glyph mark-glyph-atlas" data-ms="${r.sig}" style="--ac:${r.c};--ar:${r.r}${scaleStyle ? `;${scaleStyle}` : ''}" aria-hidden="true"></span>`;
 };

@@ -201,7 +201,6 @@
   }
   .scrim {
     position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    transition: background var(--dur-ambient) var(--ease-smooth);
     background:
       radial-gradient(58% 40% at 50% -8%, var(--stage-light), transparent 72%),
       linear-gradient(180deg, transparent 64%, var(--stage-floor) 100%),
@@ -217,11 +216,6 @@
     background-size: 28px 28px;
     -webkit-mask-image: radial-gradient(80% 65% at 50% 38%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%);
             mask-image: radial-gradient(80% 65% at 50% 38%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%); opacity: .22;
-  }
-  .scrim::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background-image: var(--noise);
-    background-repeat: repeat; background-size: 180px 180px; mix-blend-mode: var(--grain-blend); opacity: var(--grain-o);
   }
   .controls-pill button {
     background: transparent; border: none;

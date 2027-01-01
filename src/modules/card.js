@@ -5,7 +5,7 @@ import { attachDestinationWarming } from './warm.js';
 import { loc, t } from './i18n.js';
 import { openMode, openModeIcon } from './open.js';
 import { bumpFreq, pushRecent } from './store.js';
-import { Motion, motionMs } from './motion.js';
+import { motionMs } from './motion.js';
 import { variantFor, variantForSpan } from './views/bento.js';
 import { pointerVX } from './pointer-field.js';
 import { setInteractionOrigin } from './origin.js';
@@ -115,8 +115,7 @@ export const createCard = (app, idx, placement, cat, opts = {}) => {
   const surfaceHtml = `
       <div class="card-aura" aria-hidden="true"></div>
       ${listView ? '' : `<div class="card-glyph" aria-hidden="true">${cardMarkHtml(app, activeVariant, iconClass, '', stackable)}</div>`}
-      <div class="card-glow"></div>
-      <div class="card-sheen" aria-hidden="true"></div>
+      ${listView ? '' : '<div class="card-light" aria-hidden="true"><i></i></div>'}
       ${app.closed ? '<div class="closed-tint" aria-hidden="true"></div>' : ''}`;
   const iconHtml = `${wrapOpen(app, activeVariant)}${cardMarkHtml(app, activeVariant, iconClass, 'app-icon', stackable)}${digitHtml}</div>`;
   const titleHtml = `<h3 class="app-title">${escapeHtml(title)}</h3>`;
@@ -161,6 +160,7 @@ export const createCard = (app, idx, placement, cat, opts = {}) => {
     <div class="card-clip">
       ${overlayHtml}${surfaceHtml}${listView ? listBody : bentoBody}
     </div>
+    ${listView ? '' : '<div class="card-edge" aria-hidden="true"><i></i></div>'}
   `;
   }
 
@@ -204,11 +204,6 @@ export const createCard = (app, idx, placement, cat, opts = {}) => {
   el.addEventListener('focusout', (e) => {
     if (!e.relatedTarget || !el.contains(e.relatedTarget)) { el.classList.remove('is-kb-focus'); setRing(false); }
   });
-  el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { el._pressed = true; Motion.wake(); } }, { passive: true });
-  const releasePress = () => { if (el._pressed) { el._pressed = false; Motion.wake(); } };
-  el.addEventListener('pointerup', releasePress, { passive: true });
-  el.addEventListener('pointercancel', releasePress, { passive: true });
-  el.addEventListener('pointerleave', releasePress, { passive: true });
   el.addEventListener('pointerdown', () => { el._pdAt = performance.now(); el.classList.remove('is-kb-focus'); setRing(false); }, { passive: true, capture: true });
   const qrBtn = el.querySelector('.card-qr');
   if (qrBtn) {

@@ -90,13 +90,13 @@ const curatedTone = (key) => {
   return out;
 };
 
-export const withCrossfade = (apply) => {
+export const withCrossfade = (apply, duration = MOTION.crossfade.inMs) => {
   const rootEl = document.documentElement;
   if (!document.startViewTransition || MQ.reducedMotion || isLowEnd()) { apply(); return; }
   const vt = withViewTransition(() => { rootEl.classList.add('lx-theme-swapping'); apply(); });
   if (!vt) { requestAnimationFrame(() => rootEl.classList.remove('lx-theme-swapping')); return; }
   vt.ready.then(() => {
-    animate(rootEl, { opacity: [0, 1] }, { duration: MOTION.crossfade.inMs, easing: EASE_LUX, pseudoElement: '::view-transition-new(root)' });
+    animate(rootEl, { opacity: [0, 1] }, { duration, easing: EASE_LUX, pseudoElement: '::view-transition-new(root)' });
   }).catch(() => {});
   vt.finished.catch(() => {}).finally(() => { rootEl.classList.remove('lx-theme-swapping'); if (activeViewTransition === vt) assignActiveViewTransition(null); });
 };
@@ -187,7 +187,7 @@ export const setViewMode = (mode, { silent = false, persist = true } = {}) => {
     grid.querySelectorAll('.app-card, .icon-plate').forEach((c) => c.classList.add('no-enter'));
     if (grid.classList.contains('is-auto-flow')) grid.classList.toggle('has-overflow', grid.scrollHeight - grid.clientHeight > 4);
   } else {
-    runGridSwitch(grid, run, 0, mode, 'view');
+    runGridSwitch(grid, run, 0, 'view');
   }
   assignPointerFieldDirty(true);
   Motion.wake();
@@ -198,9 +198,9 @@ export const setViewMode = (mode, { silent = false, persist = true } = {}) => {
 };
 export const updateFavicon = (cat) => {
   const accent = tone((cat && cat.accent) || '#7c9bff');
-  const light = hexBlend(accent, [255, 255, 255], 0.45);
-  const dark = hexBlend(accent, [0, 0, 0], 0.55);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="0.55" stop-color="${accent}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="16" fill="url(#g)"/><rect x="20" y="30" width="18" height="18" rx="3" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 37 L44 20 M44 20 L34 20 M44 20 L44 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const light = hexBlend(accent, [255, 255, 255], 0.15);
+  const dark = hexBlend(accent, [0, 0, 0], 0.28);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><g fill="#fff"><rect x="14" y="34" width="16" height="16" rx="5"/><rect x="14" y="14" width="16" height="16" rx="5" opacity=".6"/><rect x="34" y="34" width="16" height="16" rx="5" opacity=".6"/></g><path d="M36 28 48 16M37.500 16H48V26.500" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const link = document.querySelector('link[rel="icon"]');
   if (link) link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
@@ -242,41 +242,9 @@ export const initThemeControls = () => {
     applyTheme();
   });
 
-  document.getElementById('themeToggle').addEventListener('click', (e) => {
+  document.getElementById('themeToggle').addEventListener('click', () => {
     const isLight = document.documentElement.dataset.theme !== 'light';
-    const reducedMotion = MQ.reducedMotion;
-
-    if (!document.startViewTransition || reducedMotion) {
-      applyTheme(isLight ? 'light' : 'dark');
-      sfx.chime(isLight);
-      return;
-    }
-
-    const btn = e.currentTarget;
-    const r = btn.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    const rootEl = document.documentElement;
-    const vt = withViewTransition(() => { rootEl.classList.add('lx-theme-swapping'); applyTheme(isLight ? 'light' : 'dark'); });
-    if (!vt) {
-      requestAnimationFrame(() => rootEl.classList.remove('lx-theme-swapping'));
-      sfx.chime(isLight);
-      return;
-    }
-
-    vt.ready.then(() => {
-      rootEl.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-        { duration: MOTION.theme.inMs, easing: EASE_LUX, pseudoElement: '::view-transition-new(root)' }
-      );
-    }).catch(() => {});
-    vt.finished.catch(() => {}).finally(() => { rootEl.classList.remove('lx-theme-swapping'); if (activeViewTransition === vt) assignActiveViewTransition(null); });
-
-    sfx.chime(isLight);
+    withCrossfade(() => applyTheme(isLight ? 'light' : 'dark'), MOTION.theme.inMs);
+    setTimeout(() => sfx.chime(isLight), 0);
   });
 };

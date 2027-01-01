@@ -68,18 +68,10 @@ export const renderCards = (grid, categoryId, { useCache = false } = {}) => {
     else grid.style.removeProperty('--ic-cols');
     grid.querySelectorAll('.app-card, .icon-plate').forEach(c => {
       c.classList.add('no-enter');
-      c.classList.remove('is-boot-card', 'is-tracking', 'is-live', 'is-hot', 'is-kb-focus', 'is-ring');
-      c._pressed = false;
-      c._wc = false;
-      c._hot = false;
+      c.classList.remove('is-boot-card', 'is-near', 'is-kb-focus', 'is-ring');
       c.style.willChange = '';
       c.style.transform = '';
       c.style.opacity = '';
-      c.style.setProperty('--tx', '0');
-      c.style.setProperty('--ty', '0');
-      c.style.setProperty('--hov', '0');
-      c._last = {};
-      if (c._springs) Object.entries(c._springs).forEach(([name, s]) => { s.to = name === 'sc' ? 1 : 0; s.snap(); });
     });
     if (grid._icItems) {
       repackIcons(grid);

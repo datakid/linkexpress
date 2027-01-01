@@ -49,7 +49,6 @@
       color-mix(in oklab, var(--tab-accent) 72%, light-dark(#0f172a, #ffffff)) 40%,
       light-dark(#0f172a, #ffffff) 80%);
     background-size: 200% auto;
-    filter: drop-shadow(0 4px 14px light-dark(rgba(20,18,15,.1), rgba(0,0,0,.35)));
   }
   :root.fonts-ready[data-palette="vivid"] h1 { animation: shimmerText var(--t-3600) var(--ease-lux) var(--t-350) 1 both; }
   :root[data-palette="vivid"][data-theme="light"] .card-sheen { box-shadow: inset 0 1px 0 #fff; background: linear-gradient(0deg, color-mix(in oklab, var(--tint) 6%, transparent), transparent 34%); }
@@ -171,7 +170,6 @@
       }
     .palette-scope.is-active { outline: 1px solid CanvasText; }
   }
-  :root[data-theme="dark"]:not([data-palette="muted"]) h1 { filter: drop-shadow(0 8px 22px rgba(0,0,0,.42)); }
   :root[data-theme="light"] .variant-chip:not(.is-active) { color: color-mix(in oklab, var(--text-muted) 82%, var(--text)); }
   .palette-action.is-primary .palette-action-icon {
     color: #fff;
@@ -534,8 +532,12 @@
     mix-blend-mode: normal;
     opacity: 1;
     pointer-events: none;
-    background: var(--plate-pass), linear-gradient(var(--tile-ang, 160deg), var(--tile-hi) 0%, var(--tile-mid) 50%, var(--tile-lo) 100%);
-    box-shadow: var(--tile-ring), var(--tile-contact), var(--tile-ambient), var(--tile-long), var(--tile-rim-hi), var(--tile-rim-lo);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--tile-mid) 90%, white) 0%, var(--tile-mid) 34%, color-mix(in oklab, var(--tile-mid) 62%, var(--tile-lo)) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .26),
+      inset 0 0 0 .5px rgb(255 255 255 / .1),
+      0 1px 2px light-dark(rgb(30 24 16 / .16), rgb(0 0 0 / .4)),
+      0 calc(var(--icon-size) * .15) calc(var(--icon-size) * .28) calc(var(--icon-size) * -.13) light-dark(color-mix(in oklab, var(--tile-lo) 42%, transparent), rgb(0 0 0 / .62));
   }
   :root[data-palette="curated"] {
     --border: light-dark(rgba(20,18,15,.065), rgba(255,255,255,.075));
@@ -547,11 +549,9 @@
   :root[data-palette]:not([data-palette="muted"]) .app-icon-wrapper::after {
     content: '';
     position: absolute;
-    inset: 20% 12% -10%;
+    inset: 34% -14% -30%;
     z-index: -2;
-    border-radius: inherit;
-    background: var(--tile-lo);
-    filter: blur(10px);
+    background: radial-gradient(closest-side, var(--tile-mid), transparent);
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease-lux), translate var(--dur-fast) var(--ease-lux);
     pointer-events: none;
@@ -577,19 +577,8 @@
     filter: none;
     text-shadow: none;
   }
-  :root[data-palette] :is(.app-icon-wrapper, .ctx-head-icon) svg.mark-glyph > use:not(:last-child) {
-    display: inline;
-    --rc: color-mix(in oklab, var(--tile-shade, #1b1b22) calc(50% * var(--relief-k)), transparent);
-    fill: var(--rc);
-    --lx-ga: var(--rc);
-    translate: calc(var(--light-x) * var(--press, 1) * .028em) calc(var(--press, 1) * .044em);
-  }
-  :root[data-palette] :is(.app-icon-wrapper, .ctx-head-icon) svg.mark-glyph > use:nth-child(2):not(:last-child) {
-    --rc: rgb(255 255 255 / calc(.55 * var(--relief-k)));
-    translate: calc(var(--light-x) * var(--press, 1) * -.022em) calc(var(--press, 1) * -.03em);
-  }
   :root[data-palette] .ctx-head-icon svg.mark-glyph { filter: none; }
-  :root[data-palette="muted"] { --press: -1; }
+  :root[data-palette="muted"] :is(.card-light, .card-edge) { display: none; }
   :root[data-palette]:not([data-palette="muted"]) .app-icon-wrapper .lx-glyph.mark-glyph-atlas::before {
     background: linear-gradient(180deg, #fff, rgb(255 255 255 / .88));
   }
@@ -623,7 +612,7 @@
     --lx-ga: color-mix(in oklab, var(--tint-ink) 45%, var(--bg));
   }
   :root[data-palette]:not([data-palette="muted"]) body:not(.is-zen) .app-grid[data-layout="list"] .app-icon-wrapper::before {
-    box-shadow: var(--tile-ring), var(--tile-contact), var(--tile-rim-hi), var(--tile-rim-lo);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), var(--tile-ring);
   }
   :root[data-palette]:not([data-palette="muted"]) .palette-item .app-icon-wrapper::before {
     box-shadow: var(--tile-rim-hi), var(--tile-contact);

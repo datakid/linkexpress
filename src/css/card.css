@@ -28,11 +28,6 @@
   html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   html,body { height: 100dvh; width: 100vw; overflow: hidden; }
   .app-grid ::selection { background: color-mix(in oklab, var(--tab-accent) 35%, var(--text) 18%); }
-  .spotlight::after {
-    content: ''; position: absolute; left: 50%; top: 50%;
-    width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--hover-accent, var(--tab-accent)) 3%, light-dark(rgba(255,255,255,0.13), rgba(255,255,255,0.022))), transparent 70%);
-  }
   .app-card {
     position: relative;
     border-radius: var(--radius);
@@ -239,7 +234,7 @@
     html, body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
     .app-card, .app-card.card-wide, .app-card.card-hero, .app-card.card-tall { grid-column: 1 / -1 !important; grid-row: auto !important; }
     .card-wide .app-title, .card-hero .app-title, .card-tall .app-title { font-size: 1.6rem; }
-    .spotlight, .digit-badge, .open-affordance { display: none; }
+    .digit-badge, .open-affordance { display: none; }
     #zenToggle, #soundToggle, .controls-divider { display: none; }
     .app-grid > .app-card,
       .app-grid > .app-card.card-wide,
@@ -280,11 +275,10 @@
   .badge-closed .badge-dot { box-shadow: 0 0 0 2px color-mix(in oklab, var(--closed-ink) 18%, transparent); }
   #gradient-canvas {
     position: fixed; inset: 0; z-index: 0;
-    pointer-events: none;
-    transform: scale(1.06); opacity: 0;
-    animation: fadeIn var(--t-900) var(--ease-lux) forwards; animation-duration: var(--t-1600); filter: saturate(.8);
+    pointer-events: none; inline-size: 100%; block-size: 100%;
+    opacity: 0;
+    animation: fadeIn var(--t-900) var(--ease-lux) forwards;
   }
-  :root[data-theme="dark"] #gradient-canvas { filter: saturate(.75) brightness(.9); }
   .controls-divider { width: 1px; margin: 0 0.2rem; background: linear-gradient(180deg, transparent, var(--border) 25%, var(--border) 75%, transparent); height: 16px; opacity: .6; }
   .card-shadow {
     position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -369,16 +363,6 @@
         inset-inline-end: anchor(--active-chip end); transition: inset-inline-start var(--dur-slow) var(--ease-pill), inset-inline-end var(--dur-base) var(--ease-pill);
       }
     .variant-chips[data-dir="back"] .variant-chip-indicator { transition: inset-inline-start var(--dur-base) var(--ease-pill), inset-inline-end var(--dur-slow) var(--ease-pill); }
-  }
-  .spotlight {
-    position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none;
-    width: 1800px; height: 1800px; margin: -900px 0 0 -900px;
-    border-radius: 50%;
-    transform: translate3d(50vw, 15dvh, 0);
-    will-change: transform, opacity;
-    contain: strict;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--hover-accent, var(--tab-accent)) 3%, light-dark(rgba(255,252,245,0.16), rgba(255,255,255,0.02))), transparent 70%);
-    opacity: 0; transition: opacity var(--t-900) var(--ease-lux), --hover-accent var(--dur-slow) var(--ease-lux);
   }
   .card-meta {
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

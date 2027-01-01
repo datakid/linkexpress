@@ -31,15 +31,6 @@ const announceZen = (enabled) => {
   if (tabLive) tabLive.textContent = t(enabled ? 'zenEntered' : 'zenExited');
 };
 
-const zenNeutralizeSprings = () => {
-  document.querySelectorAll('.app-card').forEach((c) => {
-    const s = c._springs;
-    if (!s) return;
-    s.tx.to = 0; s.ty.to = 0; s.tz.to = 0; s.sc.to = 1; s.hov.to = 0; s.reveal.to = 0;
-    s.tx.snap(); s.ty.snap(); s.tz.snap(); s.sc.snap(); s.hov.snap(); s.reveal.snap();
-  });
-};
-
 const zenCancelFallback = () => {
   zenFallbackAnims.forEach((a) => { try { a.cancel(); } catch (e) { if (LX_DEBUG) console.warn(e); } });
   zenFallbackAnims = [];
@@ -101,7 +92,6 @@ const syncZenLayout = () => {
 };
 
 const runZenFlip = (enabled, cards, gen, from) => {
-  zenNeutralizeSprings();
   const rects = from || cards.map((c) => c.getBoundingClientRect());
   document.body.classList.toggle('is-zen', enabled);
   syncZenLayout();

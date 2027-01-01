@@ -7,8 +7,8 @@ import { EASE_ENTER, EASE_EXIT, EASE_LUX, MOTION, MQ, Motion, animate, isLowEnd,
 import { assignPointerFieldDirty } from './pointer-field.js';
 import { setInteractionOrigin } from './origin.js';
 import { repackIcons } from './views/icons.js';
-import { cardDistances, gridUnits, renderCards, staggerCardEntry, staggerDelay } from './grid.js';
-import { isFlatView, tone, updateFavicon, viewMode } from './theme.js';
+import { gridUnits, renderCards, staggerCardEntry } from './grid.js';
+import { tone, updateFavicon } from './theme.js';
 
 export let activeViewTransition = null;
 export const assignActiveViewTransition = (v) => (activeViewTransition = v);
@@ -69,11 +69,15 @@ const clearTileStagger = () => {
 
 const catIndex = (id) => categories.findIndex(c => c.id === id);
 
+let faviconTimer = 0;
 export const applyTabAccent = (cat, impulseDir = 0) => {
   const bar = document.getElementById('lxBar');
   if (bar && cat) bar.style.setProperty('--tab-accent', tone(cat.accent));
   if (cat) document.documentElement.style.setProperty('--tab-accent', tone(cat.accent));
-  if (cat) updateFavicon(cat);
+  if (cat) {
+    clearTimeout(faviconTimer);
+    faviconTimer = setTimeout(() => updateFavicon(cat), motionMs('--dur-fast'));
+  }
   if (cat) window.bgAnim?.retargetCategory(tone(cat.accent), impulseDir);
 };
 
@@ -225,11 +229,9 @@ export const settleGridSwitch = () => {
   s.cards.forEach((c) => { c.style.willChange = ''; });
 };
 
-export const runGridSwitch = (g, run, travel, nextView = viewMode(), kind = 'tab') => {
+export const runGridSwitch = (g, run, travel, kind = 'tab') => {
   settleGridSwitch();
   const mo = MOTION[kind];
-  const outFlat = isFlatView(g.dataset.layout || 'bento');
-  const inFlat = isFlatView(nextView);
   const container = g.parentElement;
   const hadCards = g.querySelector('.app-card, .grid-empty');
   let ghost = null;
@@ -246,7 +248,7 @@ export const runGridSwitch = (g, run, travel, nextView = viewMode(), kind = 'tab
     ghost.classList.add('is-switching', 'grid-ghost');
     ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     ghost.classList.remove('has-dim-engine', 'has-ring');
-    ghost.querySelectorAll('.app-card').forEach((c) => { c.classList.remove('is-tracking', 'is-live', 'is-hot', 'is-kb-focus', 'is-ring'); c.style.transform = ''; c.style.willChange = ''; });
+    ghost.querySelectorAll('.app-card').forEach((c) => { c.classList.remove('is-near', 'is-kb-focus', 'is-ring'); c.style.willChange = ''; });
     ghost.querySelectorAll('.card-clip, .card-shadow').forEach((n) => { n.style.opacity = ''; });
     ghost.style.cssText += `;contain:layout paint style;position:absolute;left:${g.offsetLeft}px;top:${g.offsetTop}px;width:${g.offsetWidth}px;height:${g.offsetHeight}px;margin:0;pointer-events:none;z-index:0;overflow:hidden;`;
     ghost.scrollTop = g.scrollTop;
@@ -261,23 +263,18 @@ export const runGridSwitch = (g, run, travel, nextView = viewMode(), kind = 'tab
   const wasBoot = run();
   const scrollDriven = supportsViewTimeline && isNarrowViewport();
   const cards = gridUnits(g);
-  const { dists, max } = !g._cacheHit && mo.stagger ? cardDistances(cards) : { dists: [], max: 1 };
 
   if (g.classList.contains('is-auto-flow')) g.classList.toggle('has-overflow', g.scrollHeight - g.clientHeight > 4);
 
   if (g._cacheHit) {
     if (!MQ.reducedMotion) anims.push(animate(g, [{ opacity: 0 }, { opacity: 1 }], { duration: motionMs('--dur-micro'), easing: EASE_LUX }));
   } else if (!scrollDriven || kind === 'tab') {
-    cards.forEach((c, i) => {
-      c.classList.add('no-enter');
-      c.style.willChange = 'opacity, translate, scale';
-      const from = inFlat && !travel ? `0 ${MOTION.fx.liftIn}px` : `${travel * mo.travelIn}px 0`;
-      const a = animate(c, 
-        [{ opacity: 0, translate: from, scale: String(MOTION.fx.scaleIn) }, { opacity: 1, translate: '0 0', scale: '1' }],
-        { duration: mo.inMs, delay: mo.inDelay + staggerDelay(kind, dists[i], max), easing: EASE_ENTER, fill: 'backwards' }
-      );
-      anims.push(a);
-    });
+    cards.forEach((c) => c.classList.add('no-enter'));
+    const from = travel ? `${travel * mo.travelIn}px 0` : `0 ${MOTION.fx.liftIn}px`;
+    anims.push(animate(g,
+      [{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }],
+      { duration: mo.inMs, delay: mo.inDelay, easing: EASE_ENTER, fill: 'backwards' }
+    ));
   } else if (wasBoot) {
     staggerCardEntry(g, wasBoot);
   }
@@ -332,7 +329,7 @@ export const activateTab = (id, opts = {}) => {
     staggerCardEntry(g, wasBoot);
     rendered = Promise.resolve();
   } else {
-    rendered = runGridSwitch(g, run, dir * (rtl ? -1 : 1), undefined, 'tab');
+    rendered = runGridSwitch(g, run, dir * (rtl ? -1 : 1), 'tab');
   }
 
   try { localStorage.setItem('lx-last-tab', id); } catch (e) { if (LX_DEBUG) console.warn(e); }

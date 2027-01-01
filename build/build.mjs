@@ -131,7 +131,7 @@ const main = async () => {
   const spriteSvg = await fs.readFile(path.join(root, spriteFile), 'utf8');
   const spriteInner = /<svg[^>]*>([\s\S]*)<\/svg>/.exec(spriteSvg)[1];
 
-  const cssSource = (await Promise.all(CSS_FILES.map((f) => fs.readFile(src(`css/${f}.css`), 'utf8')))).join('\n');
+  const cssSource = (await Promise.all(CSS_FILES.map((f) => fs.readFile(src(`css/${f}.css`), 'utf8')))).join('\n').replaceAll('../../fonts/', 'fonts/');
   const { critical, rest } = splitCss(cssSource);
   const criticalMin = await minifyCss(critical);
   const restMin = await minifyCss(rest);
@@ -168,6 +168,7 @@ const main = async () => {
   await fs.writeFile(path.join(dist, 'links.json'), JSON.stringify(links));
   await fs.copyFile(path.join(root, 'favicon.ico'), path.join(dist, 'favicon.ico'));
   await fs.copyFile(src('apple-touch-icon.png'), path.join(dist, 'apple-touch-icon.png'));
+  await fs.copyFile(src('icon.svg'), path.join(dist, 'icon.svg'));
   await fs.copyFile(src('manifest.webmanifest'), path.join(dist, 'manifest.webmanifest'));
 
   const needsAtlas = Object.values(manifest.icons).some((e) => e && e.favicon && !e.glyph && e.status !== 'default');

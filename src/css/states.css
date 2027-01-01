@@ -10,13 +10,7 @@
   #lx-palette :focus-visible {
     outline-color: color-mix(in oklab, var(--live-accent) 70%, var(--text));
   }
-  .spotlight.is-active { opacity: 1; }
-  .spotlight.is-active.is-idle { opacity: 0.45; }
-  body.is-cinema .spotlight { opacity: .55; transition: opacity var(--t-2500) var(--ease-io); }
   body.is-cinema .controls-pill { opacity: .5; }
-  @media (hover: hover) and (pointer: fine) {
-    body.is-card-hover .spotlight.is-active { opacity: 0.4; }
-  }
   .container.is-dollied, .controls-pill.is-dollied {
     transform: scale(0.97);
     will-change: transform;
@@ -73,7 +67,6 @@
   body.palette-open .controls-pill,
   body.qr-open .app-grid,
   body.qr-open .controls-pill { pointer-events: none; }
-  body.palette-open .spotlight { opacity: 0; }
   body.is-zen .site-header {
     overflow: clip;
     max-block-size: 0;
@@ -408,7 +401,7 @@
   .lx-context-menu, .lx-toast, #lx-palette { --glass: var(--glass-3); }
   .lx-context-menu, .lx-toast { background-color: var(--glass-3); }
   html.lx-scrolling .lx-bar,
-  html[data-lowend] :is(.controls-pill, .lx-bar, .tab-rail, .app-grid[data-layout="list"], .lx-context-menu, .lx-toast, #lx-palette) {
+  html[data-lowend] :is(.controls-pill, .lx-bar, .tab-rail, .lx-context-menu, .lx-toast, #lx-palette) {
     -webkit-backdrop-filter: none !important;
             backdrop-filter: none !important;
     background-color: var(--glass, var(--glass-2)) !important;
