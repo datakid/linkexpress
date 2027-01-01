@@ -1,5 +1,5 @@
-const CACHE = "lx-8faebe2d";
-const PRECACHE = ["index.html","app.b5b055ef.css","app.d0adaadd.js","icons/glyphs.3d54e567.svg","favicon.ico","links.json","manifest.webmanifest","icons/manifest.v2.json","fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","fonts/el-messiri-arabic-700-normal.woff2","fonts/inter-latin-400-normal.woff2","fonts/cormorant-garamond-latin-400-italic.woff2","icons/glyph-atlas.a81a14a5.webp"];
+const CACHE = "lx-c01159d2";
+const PRECACHE = ["index.html","app.b5b055ef.css","app.d0adaadd.js","icons/glyphs.59111d81.svg","favicon.ico","links.json","manifest.webmanifest","icons/manifest.v2.json","fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","fonts/el-messiri-arabic-700-normal.woff2","fonts/inter-latin-400-normal.woff2","fonts/cormorant-garamond-latin-400-italic.woff2","icons/glyph-atlas.a9f6bc57.webp"];
 const HASHED = /\/(app\.[0-9a-f]{8}\.(css|js)|icons\/(atlas|glyph-atlas|glyphs)\.[0-9a-f]{8}\.(webp|svg)|fonts\/[^/]+\.woff2)$/;
 const REVALIDATED = /\/(links\.json|icons\/manifest\.v2\.json)$/;
 const REVALIDATE_DELAY_MS = 2000;
