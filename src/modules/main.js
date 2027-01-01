@@ -76,6 +76,8 @@ const initPageShow = () => {
 
 const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));
 
+const pause = () => (window.scheduler && window.scheduler.yield ? window.scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0)));
+
 const initAmbient = () => {
   syncHeroRestBox();
   syncZenMetrics();
@@ -87,7 +89,7 @@ const initAmbient = () => {
   initDebugOverlay();
 };
 
-const setupInteractions = () => {
+const setupInteractions = async () => {
   assignLang(resolveInitialLang());
   applyI18n({ rebuild: false });
 
@@ -98,17 +100,21 @@ const setupInteractions = () => {
   applyTabAccent(categories.find((c) => c.id === initialTab));
   document.body.classList.add('is-booted');
   buildTabRail();
+  await pause();
 
   activateTab(initialTab, { pushHash: false, playSound: false, instant: true });
+  await pause();
   initTabGhost();
   initFontsReady();
   initViewportSync();
   initPageShow();
   afterPaint(initAmbient);
+  await pause();
   initThemeControls();
   initControlToggles();
   initTabInput();
   initPaletteInput();
+  await pause();
   initQrDialog();
   openQrFromUrl();
   initPaletteDialog();
@@ -120,7 +126,9 @@ const setupInteractions = () => {
 
 const boot = async () => {
   const { instant } = await loadCatalog();
-  setupInteractions();
+  await pause();
+  await setupInteractions();
+  await pause();
   initDataMenu();
   initLookMenu();
   syncOpenModeUI();
