@@ -240,7 +240,7 @@
     --display-font: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
   }
   :root[data-theme="light"] { color-scheme: light; --closed-ink: oklch(50% 0.12 28); }
-  :root[data-theme="dark"] { color-scheme: dark; --rim-k: .55; --tile-c-k: .9; --cast-k: .6; --bevel-k: .6; --spec-o: .45; }
+  :root[data-theme="dark"] { color-scheme: dark; --rim-k: .55; --tile-c-k: .9; --cast-k: .6; --bevel-k: .6; --spec-o: .45; --rim-1: rgb(255 255 255 / .11); --rim-2: rgb(255 255 255 / .15); }
   :root[data-corners="soft"] {
     --r-card: 24px; --r-pal: 26px; --r-icon: .32; --r-chip: 999px; --r-chip-in: 999px; --r-badge: 999px;
     --r-item: 13px; --r-kbd: 7px; --r-menu: 16px; --r-menu-item: 10px;

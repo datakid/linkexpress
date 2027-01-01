@@ -9,6 +9,21 @@
     align-items: center;
     transition: background var(--dur-ambient) var(--ease-smooth), color var(--dur-ambient) var(--ease-smooth);
   }
+  .site-header h1 { display: flex; align-items: center; gap: .24em; }
+  .brand-mark {
+    --bm: .66em;
+    flex: none; display: block;
+    inline-size: var(--bm); block-size: var(--bm);
+    border-radius: calc(var(--bm) * var(--r-icon));
+    color: #fff;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--tab-accent) 86%, white), color-mix(in oklab, var(--tab-accent) 72%, black));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .42),
+      inset 0 -1px 0 rgb(0 0 0 / .2),
+      0 1px 2px light-dark(rgb(30 24 16 / .2), rgb(0 0 0 / .5)),
+      0 .12em .2em -.08em light-dark(color-mix(in oklab, var(--tab-accent) 45%, transparent), rgb(0 0 0 / .7));
+  }
+  .brand-mark svg { display: block; inline-size: 100%; block-size: 100%; }
   .controls-pill {
     position: fixed; top: calc(1.5rem + env(safe-area-inset-top, 0px)); inset-inline-start: 1.5rem;
     display: flex; align-items: center;

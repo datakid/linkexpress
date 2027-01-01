@@ -289,8 +289,7 @@
   :root[data-palette="vivid"] .scrim,
   :root[data-palette="curated"] .scrim {
     background:
-      radial-gradient(44% 24% at 50% -9%, light-dark(transparent, rgb(255 255 255 / .07)), transparent 74%),
-      radial-gradient(86% 58% at 50% -20%, light-dark(rgba(255,253,248,.85), color-mix(in oklab, var(--tab-accent) 20%, transparent)), transparent 72%),
+      radial-gradient(86% 58% at 50% -20%, light-dark(rgba(255,253,248,.85), color-mix(in oklab, var(--tab-accent) 8%, transparent)), transparent 72%),
       linear-gradient(180deg, transparent 58%, light-dark(rgba(40,32,20,.04), rgba(0,0,0,.32)) 100%),
       radial-gradient(circle at center, transparent 30%, color-mix(in oklab, var(--tab-accent) 1.5%, var(--bg)) 125%);
   }
@@ -560,7 +559,7 @@
     pointer-events: none;
   }
   :root[data-palette]:not([data-palette="muted"]) { --blob-o: .55; }
-  :root[data-palette]:not([data-palette="muted"])[data-theme="dark"] { --blob-o: .42; }
+  :root[data-palette]:not([data-palette="muted"])[data-theme="dark"] { --blob-o: .2; }
   :root[data-palette]:not([data-palette="muted"]) :is(.app-card.is-hot, .palette-item.is-active, .palette-detail) .app-icon-wrapper::after {
     opacity: var(--blob-o);
     translate: 0 2px;
@@ -579,6 +578,9 @@
     --lx-ga: color-mix(in oklab, var(--glyph-accent), var(--tile-shade) 28%);
     filter: none;
     text-shadow: none;
+  }
+  :root[data-palette]:not([data-palette="muted"]) .app-card--icon .app-icon-wrapper :is(svg.app-icon, svg.mark-glyph, .mark-glyph-atlas) {
+    filter: drop-shadow(0 1px 1px color-mix(in oklab, var(--tile-shade) 55%, transparent));
   }
   :root[data-palette] .ctx-head-icon svg.mark-glyph { filter: none; }
   :root[data-palette="muted"] :is(.card-light, .card-edge) { display: none; }

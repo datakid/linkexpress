@@ -99,7 +99,7 @@ class OrbField {
     const sat = (ORB_SAT[paletteMode()] ?? 1) * 0.8;
     const s1 = Math.round(52 * sat), s2 = Math.round(44 * sat);
     const core = isLightTheme ? 62 : 35, body = isLightTheme ? 72 : 26;
-    const a = isLightTheme ? 0.07 : 0.15;
+    const a = isLightTheme ? 0.07 : 0.06;
     this.orbs.forEach(({ x, y, r, hue }) => {
       const g = cx.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, `hsla(${hue.v}, ${s1}%, ${core}%, ${a})`);
