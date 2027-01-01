@@ -218,7 +218,7 @@ export const applyTheme = (explicit) => {
   isLightTheme = isLight;
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f3f1ec' : '#090a0d');
+  if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f3f1ec' : '#0b0c11');
 
   if (explicit !== undefined) {
     try { localStorage.setItem('lx-theme', explicit); } catch (e) { if (LX_DEBUG) console.warn(e); }

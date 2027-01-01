@@ -240,7 +240,7 @@
     --display-font: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
   }
   :root[data-theme="light"] { color-scheme: light; --closed-ink: oklch(50% 0.12 28); }
-  :root[data-theme="dark"] { color-scheme: dark; --rim-k: .55; --tile-c-k: .9; --cast-k: .6; --bevel-k: .6; --spec-o: .45; --rim-1: rgb(255 255 255 / .11); --rim-2: rgb(255 255 255 / .15); }
+  :root[data-theme="dark"] { color-scheme: dark; --rim-k: .7; --tile-c-k: 1; --cast-k: .7; --bevel-k: .8; --spec-o: .7; --rim-1: rgb(255 255 255 / .13); --rim-2: rgb(255 255 255 / .18); }
   :root[data-corners="soft"] {
     --r-card: 24px; --r-pal: 26px; --r-icon: .32; --r-chip: 999px; --r-chip-in: 999px; --r-badge: 999px;
     --r-item: 13px; --r-kbd: 7px; --r-menu: 16px; --r-menu-item: 10px;
@@ -258,10 +258,10 @@
     --cast-k: 1;
     --bevel-k: 1;
     --spec-o: 1;
-    --ground: oklch(.145 .008 272);
+    --ground: oklch(.155 .012 274);
     --bg: light-dark(#f3f1ec, var(--ground));
-    --elev-2: color-mix(in oklab, var(--bg) 93.4%, white);
-    --elev-3: color-mix(in oklab, var(--bg) 91%, white);
+    --elev-2: color-mix(in oklab, var(--bg) 92.4%, white);
+    --elev-3: color-mix(in oklab, var(--bg) 89.6%, white);
     --glass-2: light-dark(color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--elev-2) 92%, transparent));
     --glass-3: light-dark(color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--elev-3) 92%, transparent));
     --rim-1: rgb(255 255 255 / .085);
@@ -308,13 +308,13 @@
     --mo-qr-in: 220ms; --mo-qr-out: 150ms; --mo-qr-swap: 160ms; --mo-tile: 260ms;
     --mo-boot: 360ms; --mo-boot-offset: 20ms; --mo-boot-spread: 140ms;
     --gap: clamp(0.8rem, 1.8dvh, 1.3rem);
-    --hairline: light-dark(rgba(24,20,14,.085), rgba(255,255,255,.065));
+    --hairline: light-dark(rgba(24,20,14,.085), rgba(255,255,255,.085));
     --hairline-strong: light-dark(rgba(24,20,14,.2), rgba(255,255,255,.18));
     --hairline-faint: light-dark(rgba(20,18,15,.05), rgba(255,255,255,.05));
     --hairline-ctl: light-dark(rgba(20,18,15,.1), rgba(255,255,255,.12));
     --lux-ink: light-dark(#17140f, #e9e7e2);
     --radius: 18px;
-    --text-muted: light-dark(rgba(21,19,15,0.58), rgba(236,235,230,0.52));
+    --text-muted: light-dark(rgba(21,19,15,0.58), rgba(236,235,230,0.6));
     --r-card: 18px; --r-pal: 20px; --r-icon: .28; --r-chip: 9px; --r-chip-in: 7px; --r-badge: 6px;
     --r-item: 10px; --r-kbd: 5px; --r-menu: 12px; --r-menu-item: 8px;
     --r-bar: 999px; --r-rail: 999px; --r-pill: 50px; --r-pill-btn: 50%;

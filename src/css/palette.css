@@ -1,7 +1,7 @@
 @layer components {
   #lx-palette { --live-accent: var(--tint);
     --pal-line: light-dark(rgba(20,18,15,0.07), rgba(255,255,255,0.06));
-    --pal-ink-2: light-dark(rgba(21,19,15,0.5), rgba(236,235,230,0.46));
+    --pal-ink-2: light-dark(rgba(21,19,15,0.5), rgba(236,235,230,0.58));
     width: var(--lx-panel-w); max-height: min(76dvh, 640px);
     margin: min(15dvh, 140px) auto auto;
     display: flex; flex-direction: column;
@@ -278,9 +278,9 @@
     height: 0; pointer-events: none;
     opacity: 0;
     will-change: transform;
-    background: light-dark(#fff, rgba(255,255,255,.05));
+    background: light-dark(#fff, color-mix(in oklab, var(--live-accent) 14%, rgb(255 255 255 / .06)));
     box-shadow:
-      inset 0 0 0 1px light-dark(rgba(24,20,14,.06), rgba(255,255,255,.05)),
+      inset 0 0 0 1px light-dark(rgba(24,20,14,.06), rgba(255,255,255,.08)),
       0 1px 2px light-dark(rgba(30,24,16,.05), rgba(0,0,0,.28)),
       0 8px 20px -14px color-mix(in oklab, var(--live-accent) 45%, transparent);
     transition: transform var(--t-220) var(--ease-lux), height var(--t-220) var(--ease-lux), opacity var(--dur-fast) var(--ease-lux);
