@@ -103,11 +103,11 @@
   .site-header {
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
-    animation: slideDown var(--dur-story) var(--ease-lux) var(--t-60) both;
+    animation: slideDown var(--dur-slow) var(--ease-lux) both;
     max-block-size: var(--site-header-height, 180px);
     transform: translateY(0) scale(1);
     transform-origin: center top;
-    transition: opacity var(--dur-base) var(--ease-lux), transform var(--dur-base) var(--ease-lux); animation-duration: var(--t-1000); animation-delay: var(--t-40); gap: clamp(1.2rem, 3vw, 2.4rem);
+    transition: opacity var(--dur-base) var(--ease-lux), transform var(--dur-base) var(--ease-lux); gap: clamp(1.2rem, 3vw, 2.4rem);
   }
   .app-title, .tab-btn, .lx-bar-label, .card-meta, .badge, .variant-chip { font-kerning: normal; }
   :root .app-grid[data-layout="list"] {

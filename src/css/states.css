@@ -313,7 +313,7 @@
     #refreshToggle:hover svg { transform: rotate(40deg); }
   }
   body.is-booted .app-card.is-boot-card,
-  body.is-booted .icon-plate.is-boot-card { animation-duration: var(--t-900); }
+  body.is-booted .icon-plate.is-boot-card { animation-duration: var(--t-520); }
   .controls-pill button[aria-pressed="true"],
   .controls-pill button[aria-expanded="true"] {
     color: var(--text);

@@ -115,7 +115,7 @@ export const createCard = (app, idx, placement, cat, opts = {}) => {
   const surfaceHtml = `
       <div class="card-aura" aria-hidden="true"></div>
       ${listView ? '' : `<div class="card-glyph" aria-hidden="true">${cardMarkHtml(app, activeVariant, iconClass, '', stackable)}</div>`}
-      ${listView ? '' : '<div class="card-light" aria-hidden="true"><i></i></div>'}
+      ${listView ? '' : '<div class="card-light" aria-hidden="true"></div>'}
       ${app.closed ? '<div class="closed-tint" aria-hidden="true"></div>' : ''}`;
   const iconHtml = `${wrapOpen(app, activeVariant)}${cardMarkHtml(app, activeVariant, iconClass, 'app-icon', stackable)}${digitHtml}</div>`;
   const titleHtml = `<h3 class="app-title">${escapeHtml(title)}</h3>`;

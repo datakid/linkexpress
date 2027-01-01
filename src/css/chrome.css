@@ -14,7 +14,7 @@
     display: flex; align-items: center;
     border: 1px solid var(--border);
     z-index: 100;
-    transition: transform var(--dur-base) var(--ease-lux), background var(--dur-slow) var(--ease-smooth), opacity var(--dur-base) var(--ease-out); animation: slideDown var(--t-900) var(--ease-lux) var(--t-200) both;
+    transition: transform var(--dur-base) var(--ease-lux), background var(--dur-slow) var(--ease-smooth), opacity var(--dur-base) var(--ease-out); animation: slideDown var(--dur-slow) var(--ease-lux) both;
     padding: .3rem; gap: .1rem;
     border-color: var(--hairline);
     box-shadow:
@@ -27,17 +27,17 @@
     align-self: center; position: relative; z-index: 3; flex-shrink: 0;
     display: flex; align-items: center;
     border: 1px solid var(--border);
-    animation: slideDown var(--dur-story) var(--ease-out) var(--t-60) both;
+    animation: slideDown var(--dur-slow) var(--ease-out) both;
     --tab-accent: #7c9bff;
     --c1: var(--tab-accent);
-    font-family: var(--ui-font); color: var(--text); animation-duration: var(--t-900); animation-delay: var(--t-120);
+    font-family: var(--ui-font); color: var(--text);
     background: light-dark(rgba(255,255,255,.7), rgb(255 255 255 / .046));
     border-color: var(--hairline);
     box-shadow:
       0 1px 1px light-dark(rgba(30,24,16,.03), rgba(0,0,0,.3)),
       0 22px 48px -30px light-dark(rgba(30,24,16,.26), rgba(0,0,0,.85)),
       inset 0 1px 0 light-dark(rgba(255,255,255,.95), var(--rim-2));
-    transition: --tab-accent var(--dur-base) var(--ease-lux), border-color var(--dur-base) var(--ease-lux), opacity var(--dur-fast) var(--ease-lux), transform var(--dur-base) var(--ease-lux);
+    transition: border-color var(--dur-base) var(--ease-lux), opacity var(--dur-fast) var(--ease-lux), transform var(--dur-base) var(--ease-lux);
   }
   .lx-bar-search {
     flex: 1; min-width: 22ch; min-height: 0;
@@ -160,7 +160,8 @@
         display: flex; justify-content: space-around; align-items: stretch;
         gap: 0.25rem; overflow: visible; filter: none; border-radius: 0;
         padding: 0.35rem max(0.5rem, env(safe-area-inset-right, 0px)) calc(0.35rem + env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px));
-        background: light-dark(rgba(248,247,243,0.88), color-mix(in oklab, var(--elev-2) 90%, transparent));
+        --glass: light-dark(#f8f7f3, var(--elev-2));
+        background: var(--glass);
         border-top: 1px solid var(--hairline);
         box-shadow: 0 -14px 32px -22px light-dark(rgba(28,25,20,0.3), rgba(0,0,0,0.9));
       }

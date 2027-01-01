@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#090a0d">
 <script>
 (function () {
   try {
@@ -42,7 +42,7 @@
     root.dataset.view = viewParam || (/^(bento|list|icons)$/.test(storedView || '') ? storedView : 'bento');
     if (viewParam) root.dataset.viewLocked = '1';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isLight ? '#f3f1ec' : '#0c0b0a');
+    if (meta) meta.setAttribute('content', isLight ? '#f3f1ec' : '#090a0d');
     if (/^https?:$/.test(location.protocol) && window.fetch) {
       window.__lxCatalog = fetch('links.json', { cache: 'no-cache', credentials: 'same-origin', mode: 'same-origin' }).catch(function () { return null; });
       window.__lxIcons = fetch('icons/manifest.v2.json', { credentials: 'same-origin', mode: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -92,6 +92,44 @@
 <link rel="stylesheet" href="src/css/states.css">
 <link rel="stylesheet" href="src/css/finish.css">
 <link rel="stylesheet" href="src/css/a11y.css">
+<link rel="modulepreload" href="src/modules/main.js">
+<link rel="modulepreload" href="src/modules/util.js">
+<link rel="modulepreload" href="src/modules/motion.js">
+<link rel="modulepreload" href="src/modules/catalogue.js">
+<link rel="modulepreload" href="src/modules/store.js">
+<link rel="modulepreload" href="src/modules/i18n.js">
+<link rel="modulepreload" href="src/modules/i18n-apply.js">
+<link rel="modulepreload" href="src/modules/marks.js">
+<link rel="modulepreload" href="src/modules/card.js">
+<link rel="modulepreload" href="src/modules/grid.js">
+<link rel="modulepreload" href="src/modules/tabs.js">
+<link rel="modulepreload" href="src/modules/theme.js">
+<link rel="modulepreload" href="src/modules/open.js">
+<link rel="modulepreload" href="src/modules/origin.js">
+<link rel="modulepreload" href="src/modules/warm.js">
+<link rel="modulepreload" href="src/modules/zen.js">
+<link rel="modulepreload" href="src/modules/idle.js">
+<link rel="modulepreload" href="src/modules/orbs.js">
+<link rel="modulepreload" href="src/modules/audio.js">
+<link rel="modulepreload" href="src/modules/toast.js">
+<link rel="modulepreload" href="src/modules/debug.js">
+<link rel="modulepreload" href="src/modules/controls.js">
+<link rel="modulepreload" href="src/modules/shortcuts.js">
+<link rel="modulepreload" href="src/modules/data-menu.js">
+<link rel="modulepreload" href="src/modules/context-menu.js">
+<link rel="modulepreload" href="src/modules/appearance-menu.js">
+<link rel="modulepreload" href="src/modules/pointer-field.js">
+<link rel="modulepreload" href="src/modules/qr-dialog.js">
+<link rel="modulepreload" href="src/modules/palette/view.js">
+<link rel="modulepreload" href="src/modules/palette/model.js">
+<link rel="modulepreload" href="src/modules/palette/query.js">
+<link rel="modulepreload" href="src/modules/palette/commands.js">
+<link rel="modulepreload" href="src/modules/views/bento.js">
+<link rel="modulepreload" href="src/modules/views/icons.js">
+<link rel="modulepreload" href="src/modules/views/nav.js">
+<link rel="modulepreload" href="src/icon-solver.js">
+<link rel="modulepreload" href="src/search.js">
+<link rel="modulepreload" href="src/qr.js">
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lx-gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".88"/></linearGradient></defs></svg>

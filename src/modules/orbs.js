@@ -68,6 +68,12 @@ class OrbField {
     this.refresh();
   }
 
+  seedCategory(hex) {
+    this.retargetCategory(hex);
+    this.orbs.forEach((o) => o.hue.snap());
+    this.draw();
+  }
+
   fixed(dt) {
     if (!this.dirty) return;
     this.orbs.forEach((o) => {
@@ -93,7 +99,7 @@ class OrbField {
     const sat = (ORB_SAT[paletteMode()] ?? 1) * 0.8;
     const s1 = Math.round(52 * sat), s2 = Math.round(44 * sat);
     const core = isLightTheme ? 62 : 35, body = isLightTheme ? 72 : 26;
-    const a = isLightTheme ? 0.07 : 0.1;
+    const a = isLightTheme ? 0.07 : 0.15;
     this.orbs.forEach(({ x, y, r, hue }) => {
       const g = cx.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, `hsla(${hue.v}, ${s1}%, ${core}%, ${a})`);

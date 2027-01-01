@@ -10,7 +10,7 @@ import { assignPointerFieldDirty } from './pointer-field.js';
 import { lastInteractionPoint, railCenter } from './origin.js';
 import { buildIconPlate, centerIconRows, fitIconLabels, iconCellCount, iconCols, iconItems, iconsRO, repackIcons } from './views/icons.js';
 import { viewMode } from './theme.js';
-import { assignFirstCardBatchDone, firstCardBatchDone, isNarrowViewport, supportsViewTimeline } from './tabs.js';
+import { assignFirstCardBatchDone, currentTabId, firstCardBatchDone, gridSwitch, isNarrowViewport, supportsViewTimeline } from './tabs.js';
 
 const gridCache = new Map();
 let gridDataVersion = 0;
@@ -19,7 +19,9 @@ export const invalidateGridCache = () => {
   gridCache.clear();
   const grid = document.getElementById('appGrid');
   if (grid) grid._cacheKey = null;
+  schedulePrewarm();
 };
+const cacheKeyFor = (id) => `${id}|${lang}|${viewMode()}|${gridDataVersion}`;
 
 const stashGrid = (grid) => {
   if (!grid._cacheKey) return;
@@ -40,14 +42,100 @@ const stashGrid = (grid) => {
   gridCache.set(grid._cacheKey, entry);
 };
 
+const planGrid = (n) => {
+  const mode = viewMode();
+  const flat = mode !== 'bento';
+  const curated = flat ? null : LAYOUTS[n];
+  const generated = curated || flat ? null : BentoSolver.generate(n);
+  return {
+    mode, curated, generated,
+    autoFlow: !flat && !curated && !generated,
+    layout: flat ? mode : undefined,
+    rowCount: generated ? String(generated.rows) : undefined,
+    columns: curated ? 'repeat(4, 1fr)' : generated ? `repeat(${BentoSolver.COLS}, 1fr)` : '',
+    rows: curated ? 'repeat(3, 1fr)' : generated ? `repeat(${generated.rows}, 1fr)` : ''
+  };
+};
+
+const buildCards = (grid, cat, plan, isBootBatch) => {
+  const fragment = document.createDocumentFragment();
+  if (plan.mode === 'icons') {
+    const items = iconItems(cat);
+    const cols = iconCols(grid, iconCellCount(items));
+    items.forEach((it) => {
+      if (it.n > 1) {
+        it.el = buildIconPlate(it, cat, isBootBatch);
+      } else {
+        it.el = createCard(it.app, it.idx, null, cat);
+        if (isBootBatch) it.el.classList.add('is-boot-card');
+      }
+    });
+    const rows = solveIconRows(items, cols);
+    centerIconRows(rows, cols);
+    rows.flat().forEach((it) => fragment.appendChild(it.el));
+    return { fragment, items, cols };
+  }
+  cat.apps.forEach((app, i) => {
+    let placement = null;
+    if (plan.curated) {
+      const track = plan.curated[i];
+      placement = { type: 'explicit', col: track[0], row: track[1] };
+    } else if (plan.generated) {
+      const item = plan.generated.items[i];
+      placement = { type: 'span', col: item.col, row: item.row, rowIndex: item.rowIndex };
+    }
+    const card = createCard(app, i, placement, cat);
+    if (isBootBatch) card.classList.add('is-boot-card');
+    if (plan.autoFlow && i === 0) card.classList.add('card-wide');
+    fragment.appendChild(card);
+  });
+  return { fragment, items: null, cols: undefined };
+};
+
+const PREWARM_DELAY_MS = 600;
+let prewarmTimer = 0;
+const prewarmNext = () => {
+  const grid = document.getElementById('appGrid');
+  if (!grid || !firstCardBatchDone || document.hidden) return;
+  if (gridSwitch) { schedulePrewarm(); return; }
+  if (viewMode() === 'icons' && grid.dataset.layout !== 'icons') return;
+  const cat = categories.find((c) => c.apps.length && c.id !== currentTabId && !gridCache.has(cacheKeyFor(c.id)));
+  if (!cat) return;
+  const plan = planGrid(cat.apps.length);
+  const built = buildCards(grid, cat, plan, false);
+  gridCache.set(cacheKeyFor(cat.id), {
+    fragment: built.fragment,
+    columns: plan.columns,
+    rows: plan.rows,
+    layout: plan.layout,
+    rowCount: plan.rowCount,
+    classes: plan.autoFlow ? ['is-auto-flow'] : [],
+    items: built.items,
+    iconCols: built.cols,
+    iconColumns: built.cols ? String(built.cols) : '',
+    scrollTop: 0,
+    scrollLeft: 0,
+    prewarmed: true
+  });
+  schedulePrewarm();
+};
+const schedulePrewarm = () => {
+  clearTimeout(prewarmTimer);
+  prewarmTimer = setTimeout(() => {
+    if (window.requestIdleCallback) window.requestIdleCallback(prewarmNext);
+    else prewarmNext();
+  }, PREWARM_DELAY_MS);
+};
+
 export const renderCards = (grid, categoryId, { useCache = false } = {}) => {
   const cat = categories.find(c => c.id === categoryId);
   if (!cat) return false;
   if (!useCache) invalidateGridCache();
-  const key = `${categoryId}|${lang}|${viewMode()}|${gridDataVersion}`;
+  const key = cacheKeyFor(categoryId);
   const hadFocusInGrid = grid.contains(document.activeElement) && document.activeElement !== grid;
   const cached = gridCache.get(key);
-  grid._cacheHit = !!cached;
+  grid._cacheHit = !!cached && !cached.prewarmed;
+  schedulePrewarm();
   if (iconsRO) iconsRO.unobserve(grid);
   stashGrid(grid);
   grid._cacheKey = key;
@@ -102,71 +190,27 @@ export const renderCards = (grid, categoryId, { useCache = false } = {}) => {
     return false;
   }
 
-  const n = cat.apps.length;
-  const listView = viewMode() === 'list';
-  const iconsView = viewMode() === 'icons';
-  const curated = listView || iconsView ? null : LAYOUTS[n];
-  const generated = curated || listView || iconsView ? null : BentoSolver.generate(n);
-
-  grid.classList.toggle('is-auto-flow', !listView && !iconsView && !curated && !generated);
-  if (listView) grid.dataset.layout = 'list';
-  else if (iconsView) grid.dataset.layout = 'icons';
+  const plan = planGrid(cat.apps.length);
+  const iconsView = plan.mode === 'icons';
+  grid.classList.toggle('is-auto-flow', plan.autoFlow);
+  if (plan.layout) grid.dataset.layout = plan.layout;
   else delete grid.dataset.layout;
-
-  if (generated) grid.dataset.rows = String(generated.rows);
+  if (plan.rowCount) grid.dataset.rows = plan.rowCount;
   else delete grid.dataset.rows;
+  grid.style.gridTemplateColumns = plan.columns;
+  grid.style.gridTemplateRows = plan.rows;
 
-  if (curated) {
-    grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
-    grid.style.gridTemplateRows = 'repeat(3, 1fr)';
-  } else if (generated) {
-    grid.style.gridTemplateColumns = `repeat(${BentoSolver.COLS}, 1fr)`;
-    grid.style.gridTemplateRows = `repeat(${generated.rows}, 1fr)`;
-  } else {
-    grid.style.gridTemplateColumns = '';
-    grid.style.gridTemplateRows = '';
-  }
-
-  const frag = document.createDocumentFragment();
   const isBootBatch = !firstCardBatchDone;
+  const built = buildCards(grid, cat, plan, isBootBatch);
+  grid._icItems = built.items;
   if (iconsView) {
-    const entries = iconItems(cat);
-    const cols = iconCols(grid, iconCellCount(entries));
-    grid.style.setProperty('--ic-cols', String(cols));
-    entries.forEach((it) => {
-      if (it.n > 1) {
-        it.el = buildIconPlate(it, cat, isBootBatch);
-      } else {
-        it.el = createCard(it.app, it.idx, null, cat);
-        if (isBootBatch) it.el.classList.add('is-boot-card');
-      }
-    });
-    grid._icItems = entries;
-    grid._icCols = cols;
-    const rows = solveIconRows(entries, cols);
-    centerIconRows(rows, cols);
-    rows.flat().forEach((it) => frag.appendChild(it.el));
+    grid._icCols = built.cols;
+    grid.style.setProperty('--ic-cols', String(built.cols));
     if (iconsRO) iconsRO.observe(grid);
   } else {
-    grid._icItems = null;
     grid.style.removeProperty('--ic-cols');
   }
-  if (!iconsView) cat.apps.forEach((app, i) => {
-    let placement = null;
-    if (curated) {
-      const track = curated[i];
-      placement = { type: 'explicit', col: track[0], row: track[1] };
-    } else if (generated) {
-      const item = generated.items[i];
-      placement = { type: 'span', col: item.col, row: item.row, rowIndex: item.rowIndex };
-    }
-    const card = createCard(app, i, placement, cat);
-    if (isBootBatch) card.classList.add('is-boot-card');
-    if (!curated && !generated && !listView && !iconsView && i === 0) card.classList.add('card-wide');
-    frag.appendChild(card);
-  });
-  grid.innerHTML = '';
-  grid.appendChild(frag);
+  grid.replaceChildren(built.fragment);
   if (iconsView) fitIconLabels(grid);
   assignFirstCardBatchDone(true);
   assignPointerFieldDirty(true);

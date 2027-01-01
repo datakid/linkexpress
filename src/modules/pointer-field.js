@@ -25,11 +25,14 @@ export const initPointerField = () => {
 
   const measure = () => {
     pointerFieldDirty = false;
-    const cards = viewMode() === 'bento' ? [...grid.querySelectorAll('.app-card')] : [];
+    const mode = viewMode();
+    const cards = mode === 'list' ? [] : [...grid.querySelectorAll(mode === 'icons' ? '.icon-plate' : '.app-card')];
     if (LX_DEBUG) window.__lxDebugPointerFieldCount = cards.length;
-    lamps = cards.map((card) => {
-      const r = card.getBoundingClientRect();
-      return { card, left: r.left, top: r.top, right: r.right, bottom: r.bottom, blobs: card.querySelectorAll('.card-light i, .card-edge i') };
+    lamps = cards.flatMap((card) => {
+      const edge = card.querySelector(':scope > .card-edge');
+      if (!edge) return [];
+      const r = edge.getBoundingClientRect();
+      return [{ card, left: r.left, top: r.top, right: r.right, bottom: r.bottom, blob: edge.firstElementChild }];
     });
     for (const card of near) if (!card.isConnected) dim(card);
   };
@@ -51,8 +54,7 @@ export const initPointerField = () => {
           if (near.has(lamp.card)) dim(lamp.card);
           continue;
         }
-        const at = `translate(${(lx - lamp.left).toFixed(1)}px, ${(ly - lamp.top).toFixed(1)}px)`;
-        lamp.blobs.forEach((b) => { b.style.transform = at; });
+        lamp.blob.style.transform = `translate(${(lx - lamp.left).toFixed(1)}px, ${(ly - lamp.top).toFixed(1)}px)`;
         if (!near.has(lamp.card)) { near.add(lamp.card); lamp.card.classList.add('is-near'); }
       }
       return Math.abs(px - lx) > 0.3 || Math.abs(py - ly) > 0.3;

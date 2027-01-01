@@ -15,9 +15,10 @@
 
   .app-grid:not([data-layout]) .card-clip {
     background-color: color-mix(in oklab, var(--tint) 2.5%, var(--card-base));
-    background-image: linear-gradient(180deg, light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .026)), transparent 62%);
+    background-image: radial-gradient(120% 90% at 50% 0%, light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .05)), transparent 68%);
     background-size: auto;
-    border-color: light-dark(rgb(24 20 14 / .075), rgb(255 255 255 / .07));
+    border-color: light-dark(rgb(24 20 14 / .075), rgb(255 255 255 / .065));
+    box-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .075));
     transition: background-color var(--dur-fast) var(--ease-lux), border-color var(--dur-fast) var(--ease-lux);
   }
   .app-grid:not([data-layout]) .app-card.is-kb-focus .card-clip {
@@ -42,7 +43,12 @@
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-lux);
   }
-  .card-light { z-index: 0; }
+  .card-light {
+    z-index: 0;
+    background:
+      linear-gradient(90deg, transparent 12%, color-mix(in oklab, var(--tint) 62%, light-dark(transparent, white)) 50%, transparent 88%) 50% 0 / 100% 1px no-repeat,
+      radial-gradient(95% 80% at 50% -8%, color-mix(in oklab, var(--tint) 17%, transparent), color-mix(in oklab, var(--tint) 5%, transparent) 48%, transparent 76%);
+  }
   .card-edge {
     z-index: 6;
     padding: 1px;
@@ -52,7 +58,7 @@
             mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             mask-composite: exclude;
   }
-  .card-light i, .card-edge i {
+  .card-edge i {
     position: absolute;
     left: 0;
     top: 0;
@@ -61,10 +67,9 @@
     margin: -190px 0 0 -190px;
     border-radius: 50%;
   }
-  .card-light i { background: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 11%, transparent), color-mix(in oklab, var(--tint) 4%, transparent) 50%, transparent); }
   .card-edge i { background: radial-gradient(closest-side, light-dark(var(--tint), color-mix(in oklab, var(--tint) 62%, white)), color-mix(in oklab, var(--tint) 32%, transparent) 48%, transparent); }
-  .app-card.is-near .card-edge { opacity: .85; }
-  .app-card.is-near i { will-change: transform; }
+  .is-near > .card-edge { opacity: .72; }
+  .is-near > .card-edge i { will-change: transform; }
 
   .card-qr--bento, .card-qr--row {
     background: transparent;
@@ -129,8 +134,49 @@
   .icon-plate::before {
     border: 0;
     border-radius: calc(var(--r-card) * 1.2);
-    background: color-mix(in oklab, var(--c1) var(--ic-tint), light-dark(rgb(255 255 255 / .62), rgb(255 255 255 / .034)));
-    box-shadow: inset 0 0 0 1px light-dark(rgb(24 20 14 / .06), rgb(255 255 255 / .05));
+    background:
+      radial-gradient(100% 78% at 50% 0%, light-dark(color-mix(in oklab, var(--c1) 11%, transparent), color-mix(in oklab, var(--c1) 17%, transparent)), transparent 78%),
+      linear-gradient(180deg, light-dark(rgb(255 255 255 / .86), rgb(255 255 255 / .05)), light-dark(rgb(255 255 255 / .5), rgb(255 255 255 / .018)));
+    box-shadow:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .1)),
+      inset 0 0 0 1px light-dark(rgb(24 20 14 / .065), rgb(255 255 255 / .05)),
+      0 22px 40px -30px light-dark(rgb(40 30 20 / .34), rgb(0 0 0 / .9));
+  }
+  .icon-plate > .card-edge {
+    --tint: var(--c1);
+    inset-block: calc(-1 * var(--ic-cap) - 4px) -10px;
+    inset-inline: calc(-1 * (var(--ic-gap) - 12px) / 2);
+    border-radius: calc(var(--r-card) * 1.2);
+  }
+  @media (min-width: 1025px) {
+    body.is-zen .icon-plate > .card-edge { inset-block-end: -12px; }
+  }
+  .app-card--icon::before {
+    content: '';
+    position: absolute;
+    inset: -2px -4px -8px;
+    z-index: -1;
+    border-radius: calc(var(--r-card) * .9);
+    background: radial-gradient(90% 84% at 50% 18%, color-mix(in oklab, var(--tint) 20%, transparent), color-mix(in oklab, var(--tint) 5%, transparent) 72%);
+    box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .09));
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-lux);
+    pointer-events: none;
+  }
+  .app-card--icon.is-kb-focus::before { opacity: 1; }
+  .app-card--icon .app-icon-wrapper:not([data-mark="favicon"])::before {
+    background:
+      radial-gradient(110% 62% at 50% -18%, rgb(255 255 255 / .36), transparent 70%),
+      radial-gradient(90% 46% at 50% 112%, color-mix(in oklab, var(--tile-hi) 46%, transparent), transparent 72%),
+      linear-gradient(180deg, color-mix(in oklab, var(--tile-mid) 92%, white) 0%, var(--tile-mid) 36%, color-mix(in oklab, var(--tile-mid) 46%, var(--tile-lo)) 100%);
+  }
+  .app-card--icon .app-icon-wrapper::before {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .42),
+      inset 0 0 0 .5px rgb(255 255 255 / .16),
+      inset 0 -1px 0 color-mix(in oklab, var(--tile-shade) 40%, transparent),
+      0 1px 2px light-dark(rgb(30 24 16 / .18), rgb(0 0 0 / .5)),
+      0 calc(var(--icon-size) * .2) calc(var(--icon-size) * .36) calc(var(--icon-size) * -.14) light-dark(color-mix(in oklab, var(--tile-lo) 46%, transparent), color-mix(in oklab, var(--tile-mid) 40%, transparent));
   }
   .icon-plate-cap { justify-content: center; }
   .app-grid[data-layout="icons"] .app-card--icon .icon-label { color: var(--text); }
@@ -141,6 +187,7 @@
     .app-grid[data-layout="icons"] .app-card--icon .icon-label { font-size: 13px; }
   }
   @media (hover: hover) and (pointer: fine) {
+    .app-card--icon:hover::before { opacity: 1; }
     .app-grid[data-layout="icons"] .app-card--icon:hover:not(:active) .app-icon-wrapper { translate: 0 -4px; scale: 1.045; }
   }
 }

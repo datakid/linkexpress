@@ -154,7 +154,7 @@ const main = async () => {
   fill('<!--LX:CSS-->', `<style>${criticalMin}</style><link rel="stylesheet" href="${cssName}">`);
   fill('<!--LX:DATA-->', `<script type="application/json" id="lx-data">${dataJson}</script>`);
   fill('<!--LX:SPRITE-->', `<svg id="lx-glyphs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" data-file="${spriteFile}" xmlns="http://www.w3.org/2000/svg">${spriteInner}</svg>`);
-  fill('<!--LX:JS-->', `<script defer src="${jsName}"></script>`);
+  fill('<!--LX:JS-->', `<script defer fetchpriority="high" src="${jsName}"></script>`);
   await fs.writeFile(path.join(dist, 'index.html'), html);
 
   await fs.mkdir(path.join(dist, 'icons'), { recursive: true });

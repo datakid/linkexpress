@@ -92,11 +92,12 @@ export const measureRail = () => {
   const btns = [...rail.querySelectorAll('.tab-btn')];
   if (!btns.length) return;
 
-  btns.forEach((btn) => {
+  const labelWidths = btns.map((btn) => {
     const span = btn.querySelector('.label > span');
-    if (!span) return;
-    const width = Math.max(span.scrollWidth, span.getBoundingClientRect().width);
-    btn.style.setProperty('--tab-label-width', `${Math.ceil(width) + 8}px`);
+    return span ? Math.max(span.scrollWidth, span.getBoundingClientRect().width) : null;
+  });
+  btns.forEach((btn, i) => {
+    if (labelWidths[i] !== null) btn.style.setProperty('--tab-label-width', `${Math.ceil(labelWidths[i]) + 8}px`);
   });
 
   const stage = document.createElement('div');
@@ -248,7 +249,7 @@ export const runGridSwitch = (g, run, travel, kind = 'tab') => {
     ghost.classList.add('is-switching', 'grid-ghost');
     ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     ghost.classList.remove('has-dim-engine', 'has-ring');
-    ghost.querySelectorAll('.app-card').forEach((c) => { c.classList.remove('is-near', 'is-kb-focus', 'is-ring'); c.style.willChange = ''; });
+    ghost.querySelectorAll('.app-card, .icon-plate').forEach((c) => { c.classList.remove('is-near', 'is-kb-focus', 'is-ring'); c.style.willChange = ''; });
     ghost.querySelectorAll('.card-clip, .card-shadow').forEach((n) => { n.style.opacity = ''; });
     ghost.style.cssText += `;contain:layout paint style;position:absolute;left:${g.offsetLeft}px;top:${g.offsetTop}px;width:${g.offsetWidth}px;height:${g.offsetHeight}px;margin:0;pointer-events:none;z-index:0;overflow:hidden;`;
     ghost.scrollTop = g.scrollTop;
@@ -337,7 +338,7 @@ export const activateTab = (id, opts = {}) => {
 
   if (playSound && prevId && prevId !== id) {
     const prevCat = categories.find(c => c.id === prevId);
-    if (prevCat) sfx.switchSweep(prevCat.key, cat.key);
+    if (prevCat) setTimeout(() => sfx.switchSweep(prevCat.key, cat.key), 0);
   }
 
   return rendered;

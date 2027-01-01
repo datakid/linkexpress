@@ -221,8 +221,8 @@
   to { opacity: 1; scale: 1; translate: 0 0; }
 }
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-14px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(-8px); }
+  to { transform: none; }
 }
 @keyframes paletteItemIn { from { opacity: 0; transform: translateY(6px); } }
 @keyframes detailIn { from { opacity: 0; translate: 0 10px; } }
@@ -258,14 +258,14 @@
     --cast-k: 1;
     --bevel-k: 1;
     --spec-o: 1;
-    --ground: oklch(.15 .003 80);
+    --ground: oklch(.145 .008 272);
     --bg: light-dark(#f3f1ec, var(--ground));
     --elev-2: color-mix(in oklab, var(--bg) 93.4%, white);
     --elev-3: color-mix(in oklab, var(--bg) 91%, white);
     --glass-2: light-dark(color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--elev-2) 92%, transparent));
     --glass-3: light-dark(color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--elev-3) 92%, transparent));
-    --rim-1: rgb(255 255 255 / .06);
-    --rim-2: rgb(255 255 255 / .08);
+    --rim-1: rgb(255 255 255 / .085);
+    --rim-2: rgb(255 255 255 / .12);
     --rim-k: 1;
     --surface: light-dark(rgba(255,255,255,0.55), rgb(255 255 255 / .04));
     --surface-hover: light-dark(rgba(255,255,255,0.86), rgb(255 255 255 / .066));
@@ -306,7 +306,7 @@
     --mo-version: 120ms; --mo-xfade: 200ms; --mo-theme: 320ms; --mo-zen: 440ms; --mo-hover: 160ms;
     --mo-pal-in: 200ms; --mo-pal-out: 140ms; --mo-pal-fade: .405; --mo-pal-wait: .238; --mo-pal-out-fade: .6; --mo-pal-hero: 80ms;
     --mo-qr-in: 220ms; --mo-qr-out: 150ms; --mo-qr-swap: 160ms; --mo-tile: 260ms;
-    --mo-boot: 360ms; --mo-boot-offset: 120ms; --mo-boot-spread: 180ms;
+    --mo-boot: 360ms; --mo-boot-offset: 20ms; --mo-boot-spread: 140ms;
     --gap: clamp(0.8rem, 1.8dvh, 1.3rem);
     --hairline: light-dark(rgba(24,20,14,.085), rgba(255,255,255,.065));
     --hairline-strong: light-dark(rgba(24,20,14,.2), rgba(255,255,255,.18));

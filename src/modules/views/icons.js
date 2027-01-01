@@ -76,6 +76,11 @@ export const buildIconPlate = (it, cat, isBootBatch) => {
     card.classList.add('no-enter');
     plate.appendChild(card);
   });
+  const edge = document.createElement('div');
+  edge.className = 'card-edge';
+  edge.setAttribute('aria-hidden', 'true');
+  edge.appendChild(document.createElement('i'));
+  plate.appendChild(edge);
   if (isBootBatch) plate.classList.add('is-boot-card');
   return plate;
 };

@@ -5,11 +5,11 @@ import { assignLang, resolveInitialLang } from './i18n.js';
 import { syncOpenModeUI } from './open.js';
 import { initPointerField } from './pointer-field.js';
 import { fitIconLabels } from './views/icons.js';
-import { applyTheme, initThemeControls } from './theme.js';
+import { applyTheme, initThemeControls, tone } from './theme.js';
 import { initOrbs } from './orbs.js';
 import { applyStoredSoundPref, initControlToggles, initRefreshButton, initSoundResume, updateZenButtonLabel } from './controls.js';
 import { applyI18n } from './i18n-apply.js';
-import { activateTab, buildTabRail, getInitialTab, initTabGhost, initTabInput, measureRail } from './tabs.js';
+import { activateTab, buildTabRail, currentTabId, getInitialTab, initTabGhost, initTabInput, measureRail } from './tabs.js';
 import { initBarSearchButton, initPaletteDialog, initPaletteHints, initPaletteInput, syncHeroRestBox } from './palette/view.js';
 import { initQrDialog, openQrFromUrl } from './qr-dialog.js';
 import { initIdle } from './idle.js';
@@ -49,7 +49,7 @@ const initViewportSync = () => {
   window.addEventListener('resize', () => {
     clearTimeout(debTimer);
     debTimer = setTimeout(() => {
-      window.bgAnim.resize();
+      window.bgAnim?.resize();
       measureRail();
       syncHeroRestBox();
       syncZenMetrics();
@@ -74,6 +74,17 @@ const initPageShow = () => {
   });
 };
 
+const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));
+
+const initAmbient = () => {
+  initOrbs();
+  const cat = categories.find((c) => c.id === currentTabId);
+  if (cat) window.bgAnim.seedCategory(tone(cat.accent));
+  initPointerField();
+  initIdle();
+  initDebugOverlay();
+};
+
 const setupInteractions = () => {
   assignLang(resolveInitialLang());
   applyI18n({ rebuild: false });
@@ -86,16 +97,13 @@ const setupInteractions = () => {
   document.body.classList.add('is-booted');
   const initialTab = getInitialTab();
   activateTab(initialTab, { pushHash: false, playSound: false, instant: true });
-  initPointerField();
   initTabGhost();
-  initDebugOverlay();
   syncHeroRestBox();
   syncZenMetrics();
   initFontsReady();
-  initOrbs();
   initViewportSync();
   initPageShow();
-  initIdle();
+  afterPaint(initAmbient);
   initThemeControls();
   initControlToggles();
   initTabInput();
