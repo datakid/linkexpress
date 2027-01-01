@@ -254,6 +254,9 @@
       }
   }
   .palette-hints > span:not(.palette-status) + span:not(.palette-status)::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin-inline-end: 0.65rem; opacity: .55; }
+  @media (max-width: 520px) {
+    #lx-palette .palette-hints .palette-status { display: none; }
+  }
   .palette-detail-title {
     font-family: var(--display-font); font-weight: 600; color: var(--text);
     line-height: 1.2; letter-spacing: -0.005em;
