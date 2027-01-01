@@ -38,6 +38,9 @@ export const MQ = (() => {
   return state;
 })();
 
+export const isLowEnd = () => navigator.hardwareConcurrency <= 4 || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4);
+if (isLowEnd()) document.documentElement.setAttribute('data-lowend', '');
+
 const motionStyle = getComputedStyle(document.documentElement);
 const token = (name) => motionStyle.getPropertyValue(name).trim();
 const unit = (name) => {
@@ -45,12 +48,19 @@ const unit = (name) => {
   const n = Number.parseFloat(v) || 0;
   return /[^m]s$/.test(v) ? n * 1000 : n;
 };
-export const motionMs = unit;
+const unitCache = new Map();
+export const motionMs = (name) => {
+  let v = unitCache.get(name);
+  if (v === undefined) {
+    v = unit(name);
+    unitCache.set(name, v);
+  }
+  return v;
+};
 export const EASE_LUX = token('--ease-lux');
 export const EASE_ENTER = token('--ease-enter');
 export const EASE_EXIT = token('--ease-exit');
 export const EASE_ACCEL = token('--ease-accel');
-export const isLowEnd = () => navigator.hardwareConcurrency <= 4 || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4);
 const MOTION_SPEC = {
   tab: { outMs: '--lx-tab-out', inMs: '--lx-tab-in', inDelay: '--mo-tab-wait', stagger: '--mo-tab-stagger', railMs: '--mo-tab-rail', travelOut: '--mo-tab-travel', travelIn: '--mo-tab-travel' },
   view: { outMs: '--mo-view-out', inMs: '--mo-view-in', inDelay: '--mo-view-wait', stagger: '--mo-view-stagger', travelOut: '--mo-travel-out', travelIn: '--mo-travel-in' },
@@ -64,6 +74,7 @@ const MOTION_SPEC = {
 };
 export const MOTION = {};
 export const syncMotion = () => {
+  unitCache.clear();
   for (const group in MOTION_SPEC) {
     const row = MOTION[group] || (MOTION[group] = {});
     for (const field in MOTION_SPEC[group]) row[field] = unit(MOTION_SPEC[group][field]);
@@ -78,7 +89,6 @@ const onAnyScroll = () => {
   scrollingTimer = setTimeout(() => { root.classList.remove('lx-scrolling'); for (const hook of scrollSettleHooks) hook(); Motion.wake(); }, 150);
 };
 document.addEventListener('scroll', onAnyScroll, { passive: true, capture: true });
-if (isLowEnd()) document.documentElement.setAttribute('data-lowend', '');
 
 export class Spring {
   constructor(k = 190, c = 24, v = 0, scale = 1, px = false) {

@@ -164,7 +164,7 @@
   }
   html.is-zen-transitioning::view-transition-old(.tile) { animation-name: zen-old-tile; }
   html.is-zen-transitioning::view-transition-new(.tile) { animation-name: zen-new-tile; }
-  #lx-palette:not([open]) { pointer-events: none; }
+  #lx-palette:not([open]) { display: none; pointer-events: none; }
   #lx-palette[open] { opacity: 1; transform: none; }
   @starting-style {
     #lx-palette[open] { opacity: 0; transform: translateY(-6px) scale(0.985); }

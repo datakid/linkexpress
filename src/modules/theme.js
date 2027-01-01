@@ -213,8 +213,11 @@ export const applyTheme = (explicit) => {
     ? stored === 'light'
     : window.matchMedia('(prefers-color-scheme: light)').matches;
 
-  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
-  syncMotion();
+  const nextTheme = isLight ? 'light' : 'dark';
+  if (document.documentElement.dataset.theme !== nextTheme) {
+    document.documentElement.dataset.theme = nextTheme;
+    syncMotion();
+  }
   isLightTheme = isLight;
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');

@@ -64,10 +64,12 @@ export const setIcon = (element, name) => {
   if (!element) return;
   const safe = resolveIcon(name);
   const use = element.querySelector('use');
-  if (use) use.setAttribute('href', `#${safe}`);
-  const kept = (element.getAttribute('class') || '').split(/\s+/).filter((c) => c && !c.startsWith('fa-'));
+  if (use && use.getAttribute('href') !== `#${safe}`) use.setAttribute('href', `#${safe}`);
+  const current = element.getAttribute('class') || '';
+  const kept = current.split(/\s+/).filter((c) => c && !c.startsWith('fa-'));
   kept.push(safe);
-  element.setAttribute('class', kept.join(' '));
+  const next = kept.join(' ');
+  if (next !== current) element.setAttribute('class', next);
 };
 
 const GLYPH_RE = /^icons\/[a-z0-9-]+\.glyph\.png\?v=[0-9a-f]{8}$/;

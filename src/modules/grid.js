@@ -227,7 +227,7 @@ export const staggerDelay = (kind, dist, max) => {
 export const gridUnits = (grid) => [...grid.querySelectorAll(':scope > .app-card, :scope > .icon-plate, :scope > .grid-empty')];
 
 export const cardDistances = (cards) => {
-  const origin = lastInteractionPoint ?? railCenter();
+  const origin = lastInteractionPoint() ?? railCenter();
   let max = 1;
   const dists = cards.map((c) => {
     const r = c.getBoundingClientRect();

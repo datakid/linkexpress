@@ -147,6 +147,15 @@ const paletteCatHtml = (e) => {
 
 const paletteItemContentHtml = (e, query) => `${wrapOpen(e.app, null)}${markHtml(e.app, null, e.app.icon, 'app-icon')}</div><div class="palette-item-text"><span class="palette-item-title">${paletteTitleHtml(e, query)}</span><span class="palette-item-cat">${paletteCatHtml(e)}</span></div><span class="${paletteTrailClass(e)}" aria-hidden="true">${paletteTrailHtml(e)}</span><button type="button" class="palette-qr" tabindex="-1" aria-label="${escapeHtml(t('ctxQr'))}"${e.app.command ? ' hidden' : ''}>${icon('fa-qrcode')}<span aria-hidden="true">QR</span></button>`;
 
+const rowCache = new Map();
+const headerCache = new Map();
+
+const setHtml = (li, slot, el, html) => {
+  if (li._html[slot] === html) return;
+  li._html[slot] = html;
+  if (el) el.innerHTML = html;
+};
+
 const buildPaletteItemNode = (e, globalIndex, query, isActive) => {
   const li = document.createElement('li');
   li.className = 'palette-item' + (isActive ? ' is-active' : '');
@@ -157,40 +166,80 @@ const buildPaletteItemNode = (e, globalIndex, query, isActive) => {
   li.dataset.index = String(globalIndex);
   li.setAttribute('style', `${gradVars(appGradient(e.app))}--n:${globalIndex};`);
   li.innerHTML = paletteItemContentHtml(e, query);
-  paletteRowObserver?.observe(li);
+  li._c1 = tone(appGradient(e.app)[0]);
+  li._html = { title: paletteTitleHtml(e, query), cat: paletteCatHtml(e), trail: paletteTrailHtml(e) };
+  rowCache.set(li.dataset.key, li);
   return li;
 };
 
-const updatePaletteItemNode = (li, e, globalIndex, query, isActive) => {
-  li.classList.toggle('is-active', isActive);
-  li.setAttribute('aria-selected', String(isActive));
-  li.dataset.index = String(globalIndex);
-  li.style.setProperty('--n', globalIndex);
-  if (e.app.gradient) li.style.setProperty('--c1', tone(appGradient(e.app)[0]));
+const setRowActive = (li, on) => {
+  li.classList.toggle('is-active', on);
+  li.setAttribute('aria-selected', String(on));
+};
+
+const updatePaletteItemNode = (li, e, globalIndex, query, isActive, armed) => {
+  if (li.classList.contains('is-active') !== isActive) setRowActive(li, isActive);
+  if (li.dataset.index !== String(globalIndex)) li.dataset.index = String(globalIndex);
+  if (armed) li.style.setProperty('--n', globalIndex);
+  const c1 = e.app.gradient ? tone(appGradient(e.app)[0]) : li._c1;
+  if (c1 !== li._c1) {
+    li._c1 = c1;
+    li.style.setProperty('--c1', c1);
+  }
   const tileEl = li.querySelector('.app-icon-wrapper');
   if (tileEl) retileIcon(tileEl, e.app, null, e.app.icon);
-  const titleEl = li.querySelector('.palette-item-title');
-  if (titleEl) titleEl.innerHTML = paletteTitleHtml(e, query);
-  const catEl = li.querySelector('.palette-item-cat');
-  if (catEl) catEl.innerHTML = paletteCatHtml(e);
+  setHtml(li, 'title', li.querySelector('.palette-item-title'), paletteTitleHtml(e, query));
+  setHtml(li, 'cat', li.querySelector('.palette-item-cat'), paletteCatHtml(e));
   const qrEl = li.querySelector('.palette-qr');
   if (qrEl) {
-    qrEl.hidden = !!e.app.command;
-    qrEl.setAttribute('aria-label', t('ctxQr'));
+    if (qrEl.hidden !== !!e.app.command) qrEl.hidden = !!e.app.command;
+    if (qrEl.getAttribute('aria-label') !== t('ctxQr')) qrEl.setAttribute('aria-label', t('ctxQr'));
   }
   const trailEl = li.querySelector('.palette-item-trail');
   if (trailEl) {
-    trailEl.className = paletteTrailClass(e);
-    trailEl.innerHTML = paletteTrailHtml(e);
+    if (trailEl.className !== paletteTrailClass(e)) trailEl.className = paletteTrailClass(e);
+    setHtml(li, 'trail', trailEl, paletteTrailHtml(e));
   }
 };
 
-const buildPaletteHeaderNode = (text) => {
-  const li = document.createElement('li');
-  li.className = 'palette-group-header';
-  li.setAttribute('role', 'presentation');
-  li.textContent = text;
+const paletteHeaderNode = (group, text) => {
+  let li = headerCache.get(group);
+  if (!li) {
+    li = document.createElement('li');
+    li.className = 'palette-group-header';
+    li.setAttribute('role', 'presentation');
+    headerCache.set(group, li);
+  }
+  if (li.textContent !== text) li.textContent = text;
   return li;
+};
+
+const placeRows = (list, nodes) => {
+  const keep = new Set(nodes);
+  [...list.children].forEach((el) => {
+    if (keep.has(el) || el.classList.contains('palette-cursor')) return;
+    if (el.classList.contains('palette-item')) paletteRowObserver?.unobserve(el);
+    el.remove();
+  });
+  const cursor = list.querySelector(':scope > .palette-cursor');
+  let at = cursor ? cursor.nextSibling : list.firstChild;
+  nodes.forEach((node) => {
+    if (node === at) { at = at.nextSibling; return; }
+    if (!node.parentNode && node.classList.contains('palette-item')) paletteRowObserver?.observe(node);
+    list.insertBefore(node, at);
+  });
+};
+
+export const warmPalette = () => {
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  const queue = allPaletteEntries().slice();
+  paletteSearchIndex();
+  const step = () => {
+    if (document.getElementById('lx-palette').open) return;
+    queue.splice(0, 6).forEach((e) => { if (!rowCache.has(entryKey(e))) buildPaletteItemNode(e, 0, '', false); });
+    if (queue.length) idle(step);
+  };
+  idle(step);
 };
 
 export let paletteScope = 'all';
@@ -240,10 +289,13 @@ export const syncScopeIndicator = () => {
   const ind = host?.querySelector('.palette-scope-indicator');
   const active = host?.querySelector('.palette-scope.is-active');
   if (!ind || !active) return;
+  const width = active.offsetWidth;
+  const left = active.offsetLeft;
+  if (!width) return;
   const first = !ind.classList.contains('is-ready');
   if (first) ind.style.transition = 'none';
-  ind.style.width = `${active.offsetWidth}px`;
-  ind.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+  ind.style.width = `${width}px`;
+  ind.style.transform = `translate3d(${left}px, 0, 0)`;
   ind.style.setProperty('--scope-accent', active.style.getPropertyValue('--scope-accent'));
   if (first) { void ind.offsetWidth; ind.style.transition = ''; ind.classList.add('is-ready'); }
 };
@@ -279,6 +331,7 @@ const pickTryEntries = (allEntries) => {
 };
 
 const ROW_SLIDE = 'row-slide';
+let rowSlides = [];
 
 const measureRowTops = (list) => {
   const top = list.getBoundingClientRect();
@@ -286,15 +339,16 @@ const measureRowTops = (list) => {
   list.querySelectorAll('.palette-item').forEach((li) => {
     const r = li.getBoundingClientRect();
     if (r.bottom > top.top && r.top < top.bottom) tops.set(li.dataset.key, r.top);
-    for (const a of li.getAnimations()) if (a.id === ROW_SLIDE) a.cancel();
   });
+  rowSlides.forEach((a) => a.cancel());
+  rowSlides = [];
   return tops;
 };
 
-const slideRows = (list, from, stillKey) => {
-  if (!from.size || MQ.reducedMotion) return;
+const planSlides = (list, from, stillKey) => {
+  const moves = [];
+  if (!from.size || MQ.reducedMotion) return moves;
   const bounds = list.getBoundingClientRect();
-  const duration = motionMs('--dur-micro');
   list.querySelectorAll('.palette-item').forEach((li) => {
     const key = li.dataset.key;
     const was = from.get(key);
@@ -303,8 +357,17 @@ const slideRows = (list, from, stillKey) => {
     if (r.bottom <= bounds.top || r.top >= bounds.bottom) return;
     const dy = was - r.top;
     if (Math.abs(dy) < 1) return;
+    moves.push([li, dy]);
+  });
+  return moves;
+};
+
+const playSlides = (moves) => {
+  const duration = motionMs('--dur-micro');
+  rowSlides = moves.map(([li, dy]) => {
     const a = li.animate([{ transform: `translate3d(0, ${dy}px, 0)` }, { transform: 'translate3d(0, 0, 0)' }], { duration, easing: EASE_LUX });
     a.id = ROW_SLIDE;
+    return a;
   });
 };
 
@@ -360,41 +423,26 @@ export const renderPaletteResults = (rawQuery) => {
 
   const slideFrom = sameView ? null : measureRowTops(paletteResults);
 
-  paletteResults.classList.toggle('entrance-armed', paletteEntranceArmed);
+  const armed = paletteEntranceArmed;
+  if (!sameView && paletteResults.scrollTop) paletteResults.scrollTop = 0;
+  paletteResults.classList.toggle('entrance-armed', armed);
   paletteEntranceArmed = false;
-
-  if (!sameView) paletteResults.scrollTop = 0;
 
   if (!rows.length) {
     paletteRowObserver?.disconnect();
     paletteResults.innerHTML = `<li class="palette-empty">${escapeHtml(t('noResults'))}</li>`;
   } else {
-    const pool = new Map();
-    paletteResults.querySelectorAll('.palette-item').forEach(li => pool.set(li.dataset.key, li));
-    paletteResults.querySelectorAll('.palette-group-header, .palette-empty').forEach(el => el.remove());
-
-    const usedKeys = new Set();
-    rows.forEach(row => {
-      if (row.type === 'header') {
-        paletteResults.appendChild(buildPaletteHeaderNode(t(GROUP_LABELS[row.group])));
-        return;
-      }
+    placeRows(paletteResults, rows.map((row) => {
+      if (row.type === 'header') return paletteHeaderNode(row.group, t(GROUP_LABELS[row.group]));
       const isActive = row.index === paletteActiveIndex;
-      let li = pool.get(row.key);
-      if (li) {
-        updatePaletteItemNode(li, row.entry, row.index, query, isActive);
-      } else {
-        li = buildPaletteItemNode(row.entry, row.index, query, isActive);
-      }
-      usedKeys.add(row.key);
-      paletteResults.appendChild(li);
-    });
-    pool.forEach((li, key) => {
-      if (usedKeys.has(key)) return;
-      paletteRowObserver?.unobserve(li);
-      li.remove();
-    });
-    if (slideFrom) slideRows(paletteResults, slideFrom, paletteItems[paletteActiveIndex] ? entryKey(paletteItems[paletteActiveIndex]) : null);
+      const li = rowCache.get(row.key);
+      if (!li) return buildPaletteItemNode(row.entry, row.index, query, isActive);
+      updatePaletteItemNode(li, row.entry, row.index, query, isActive, armed);
+      return li;
+    }));
+    if (rowCache.size > everyEntry.length + commands.length * 3) {
+      rowCache.forEach((li, key) => { if (!li.parentNode) rowCache.delete(key); });
+    }
   }
 
   updateActiveDescendant();
@@ -404,7 +452,10 @@ export const renderPaletteResults = (rawQuery) => {
   updatePaletteStatus(query, isCmd ? paletteItems.length : scored.length + cmdHits.length, isCmd);
   updatePaletteMode(isCmd);
   renderPaletteScopes(scopeCounts, isCmd);
+  const activeEntry = paletteItems[paletteActiveIndex];
+  const moves = slideFrom && rows.length ? planSlides(paletteResults, slideFrom, activeEntry ? entryKey(activeEntry) : null) : [];
   syncPaletteCursor(!sameView);
+  playSlides(moves);
   scheduleWarmActiveEntry();
 };
 
@@ -451,18 +502,14 @@ export const setPaletteActive = (i, { scroll = true } = {}) => {
   paletteActiveIndex = i;
   paletteZone = 'list';
   paletteActionIndex = 0;
-  document.querySelectorAll('#paletteResults .palette-item').forEach((li) => {
-    const on = Number(li.dataset.index) === i;
-    li.classList.toggle('is-active', on);
-    li.setAttribute('aria-selected', String(on));
-  });
   const activeEntry = paletteItems[i];
-  if (activeEntry && scroll) {
-    document.getElementById('palette-item-' + sanitizeDomId(entryKey(activeEntry)))?.scrollIntoView({ block: 'nearest' });
-  }
+  const row = activeEntry ? document.getElementById('palette-item-' + sanitizeDomId(entryKey(activeEntry))) : null;
+  document.querySelectorAll('#paletteResults .palette-item.is-active').forEach((li) => { if (li !== row) setRowActive(li, false); });
+  if (row) setRowActive(row, true);
   updateActiveDescendant();
   updateLiveAccent();
   renderPaletteDetail();
+  if (row && scroll) row.scrollIntoView({ block: 'nearest' });
   syncPaletteCursor();
   scheduleWarmActiveEntry();
 };
@@ -601,11 +648,15 @@ const updateActiveDescendant = () => {
   }
 };
 
+let liveAccent = '';
 const updateLiveAccent = () => {
   const entry = paletteItems[paletteActiveIndex];
   const palette = document.getElementById('lx-palette');
   if (!palette) return;
-  palette.style.setProperty('--c1', tone(entry ? appGradient(entry.app)[0] : '#7c9bff'));
+  const next = tone(entry ? appGradient(entry.app)[0] : '#7c9bff');
+  if (next === liveAccent) return;
+  liveAccent = next;
+  palette.style.setProperty('--c1', next);
 };
 let actionFeedbackTimer;
 

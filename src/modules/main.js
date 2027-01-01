@@ -9,8 +9,8 @@ import { applyTheme, initThemeControls, tone } from './theme.js';
 import { initOrbs } from './orbs.js';
 import { applyStoredSoundPref, initControlToggles, initRefreshButton, initSoundResume, updateZenButtonLabel } from './controls.js';
 import { applyI18n } from './i18n-apply.js';
-import { activateTab, buildTabRail, currentTabId, getInitialTab, initTabGhost, initTabInput, measureRail } from './tabs.js';
-import { initBarSearchButton, initPaletteDialog, initPaletteHints, initPaletteInput, syncHeroRestBox } from './palette/view.js';
+import { activateTab, applyTabAccent, buildTabRail, currentTabId, getInitialTab, initTabGhost, initTabInput, measureRail } from './tabs.js';
+import { initBarSearchButton, initPaletteDialog, initPaletteHints, initPaletteInput, syncHeroRestBox, warmPalette } from './palette/view.js';
 import { initQrDialog, openQrFromUrl } from './qr-dialog.js';
 import { initIdle } from './idle.js';
 import { assignZenFontsPending, syncZenMetrics } from './zen.js';
@@ -77,6 +77,8 @@ const initPageShow = () => {
 const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));
 
 const initAmbient = () => {
+  syncHeroRestBox();
+  syncZenMetrics();
   initOrbs();
   const cat = categories.find((c) => c.id === currentTabId);
   if (cat) window.bgAnim.seedCategory(tone(cat.accent));
@@ -92,14 +94,13 @@ const setupInteractions = () => {
   applyTheme();
   applyStoredSoundPref();
   initSoundResume();
+  const initialTab = getInitialTab();
+  applyTabAccent(categories.find((c) => c.id === initialTab));
+  document.body.classList.add('is-booted');
   buildTabRail();
 
-  document.body.classList.add('is-booted');
-  const initialTab = getInitialTab();
   activateTab(initialTab, { pushHash: false, playSound: false, instant: true });
   initTabGhost();
-  syncHeroRestBox();
-  syncZenMetrics();
   initFontsReady();
   initViewportSync();
   initPageShow();
@@ -126,8 +127,9 @@ const boot = async () => {
   initRefreshButton();
   if (!categories.length) renderEmptyCatalog();
   warmGlyphs();
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 400));
+  afterPaint(() => idle(warmPalette));
   if (instant) {
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 400));
     idle(() => refreshCatalog(), { timeout: 1500 });
   }
 };

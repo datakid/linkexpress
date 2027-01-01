@@ -70,10 +70,15 @@ const clearTileStagger = () => {
 const catIndex = (id) => categories.findIndex(c => c.id === id);
 
 let faviconTimer = 0;
+let paintedAccent = '';
 export const applyTabAccent = (cat, impulseDir = 0) => {
   const bar = document.getElementById('lxBar');
-  if (bar && cat) bar.style.setProperty('--tab-accent', tone(cat.accent));
-  if (cat) document.documentElement.style.setProperty('--tab-accent', tone(cat.accent));
+  const accent = cat ? tone(cat.accent) : paintedAccent;
+  if (accent !== paintedAccent) {
+    paintedAccent = accent;
+    bar?.style.setProperty('--tab-accent', accent);
+    document.documentElement.style.setProperty('--tab-accent', accent);
+  }
   if (cat) {
     clearTimeout(faviconTimer);
     faviconTimer = setTimeout(() => updateFavicon(cat), motionMs('--dur-fast'));
@@ -86,11 +91,17 @@ const railBox = (g) => ({ left: `${g.l}px`, right: `${g.r}px` });
 const placeIndicator = (ind, g) => { ind.style.left = `${g.l}px`; ind.style.right = `${g.r}px`; };
 let railGeom = new Map();
 let railAnim = null;
+const bottomRail = window.matchMedia('(max-width: 640px)');
 
 export const measureRail = () => {
   const rail = document.getElementById('tabRail');
   const btns = [...rail.querySelectorAll('.tab-btn')];
   if (!btns.length) return;
+  if (bottomRail.matches) {
+    railAnim?.cancel(); railAnim = null;
+    railGeom = new Map();
+    return;
+  }
 
   const labelWidths = btns.map((btn) => {
     const span = btn.querySelector('.label > span');
@@ -193,29 +204,20 @@ export const setActiveButtonStates = (id) => {
   });
 };
 
-const flipTabRail = (mutate) => {
+const flipTabRail = (mutate, instant) => {
   const rail = document.getElementById('tabRail');
   const btns = rail ? [...rail.querySelectorAll('.tab-btn')] : [];
-  if (!btns.length || MQ.reducedMotion) { mutate(); return; }
+  if (!btns.length || instant || MQ.reducedMotion) { mutate(); return; }
 
   const first = btns.map(b => b.getBoundingClientRect().left);
+  btns.forEach((b) => { b._flip?.cancel(); b._flip = null; });
   mutate();
   const last = btns.map(b => b.getBoundingClientRect().left);
 
   btns.forEach((b, i) => {
     const delta = first[i] - last[i];
     if (Math.abs(delta) < 0.5) return;
-    b.style.transition = 'none';
-    b.style.translate = `${delta}px 0`;
-    b.getBoundingClientRect();
-    b.style.transition = `translate ${MOTION.tab.railMs}ms var(--ease-lux)`;
-    b.style.translate = '0 0';
-    b.addEventListener('transitionend', function cleanup(e) {
-      if (e.propertyName !== 'translate') return;
-      b.style.transition = '';
-      b.style.translate = '';
-      b.removeEventListener('transitionend', cleanup);
-    });
+    b._flip = animate(b, [{ translate: `${delta}px 0` }, { translate: '0 0' }], { duration: MOTION.tab.railMs, easing: EASE_LUX });
   });
 };
 
@@ -230,7 +232,9 @@ export const settleGridSwitch = () => {
   s.cards.forEach((c) => { c.style.willChange = ''; });
 };
 
-export const runGridSwitch = (g, run, travel, kind = 'tab') => {
+const readGridBox = (g) => ({ left: g.offsetLeft, top: g.offsetTop, width: g.offsetWidth, height: g.offsetHeight, scrollTop: g.scrollTop });
+
+export const runGridSwitch = (g, run, travel, kind = 'tab', box = readGridBox(g)) => {
   settleGridSwitch();
   const mo = MOTION[kind];
   const container = g.parentElement;
@@ -251,9 +255,9 @@ export const runGridSwitch = (g, run, travel, kind = 'tab') => {
     ghost.classList.remove('has-dim-engine', 'has-ring');
     ghost.querySelectorAll('.app-card, .icon-plate').forEach((c) => { c.classList.remove('is-near', 'is-kb-focus', 'is-ring'); c.style.willChange = ''; });
     ghost.querySelectorAll('.card-clip, .card-shadow').forEach((n) => { n.style.opacity = ''; });
-    ghost.style.cssText += `;contain:layout paint style;position:absolute;left:${g.offsetLeft}px;top:${g.offsetTop}px;width:${g.offsetWidth}px;height:${g.offsetHeight}px;margin:0;pointer-events:none;z-index:0;overflow:hidden;`;
-    ghost.scrollTop = g.scrollTop;
+    ghost.style.cssText += `;contain:layout paint style;position:absolute;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;margin:0;pointer-events:none;z-index:0;overflow:hidden;`;
     container.insertBefore(ghost, g);
+    if (box.scrollTop) ghost.scrollTop = box.scrollTop;
     const out = animate(ghost, 
       [{ opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }, { opacity: 0, transform: `translate3d(${-travel * mo.travelOut}px,0,0) scale(${MOTION.fx.scaleOut})` }],
       { duration: mo.outMs, easing: EASE_EXIT, fill: 'forwards' }
@@ -304,8 +308,12 @@ export const activateTab = (id, opts = {}) => {
   currentTabId = id;
 
   const cat = categories.find(c => c.id === id);
+  const g = document.getElementById('appGrid');
+  const reducedMotion = MQ.reducedMotion;
+  const still = instant || reducedMotion || !prevId || prevId === id || typeof g.animate !== 'function';
+  const box = still ? null : readGridBox(g);
 
-  flipTabRail(() => setActiveButtonStates(id));
+  flipTabRail(() => setActiveButtonStates(id), instant);
   applyTabAccent(cat, prevId && prevId !== id ? dir : 0);
   moveIndicator(id, instant ? id : prevId);
 
@@ -314,23 +322,20 @@ export const activateTab = (id, opts = {}) => {
     if (tabLive) tabLive.textContent = loc(cat.label);
   }
 
-  const g = document.getElementById('appGrid');
   g.setAttribute('aria-labelledby', `tab-${id}`);
 
-  const reducedMotion = MQ.reducedMotion;
   const rtl = document.documentElement.dir === 'rtl';
-  document.documentElement.style.setProperty('--dir', String(dir * (rtl ? 1 : -1)));
 
   const run = () => renderCards(g, id, { useCache: prevId !== id });
 
   let rendered;
-  if (instant || reducedMotion || !prevId || prevId === id || typeof g.animate !== 'function') {
+  if (still) {
     settleGridSwitch();
     const wasBoot = run();
     staggerCardEntry(g, wasBoot);
     rendered = Promise.resolve();
   } else {
-    rendered = runGridSwitch(g, run, dir * (rtl ? -1 : 1), 'tab');
+    rendered = runGridSwitch(g, run, dir * (rtl ? -1 : 1), 'tab', box);
   }
 
   try { localStorage.setItem('lx-last-tab', id); } catch (e) { if (LX_DEBUG) console.warn(e); }

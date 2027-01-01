@@ -1,12 +1,12 @@
-export let lastInteractionPoint = null;
+let originEl = null;
 
-export const railCenter = () => {
-  const rail = document.getElementById('tabRail');
-  const r = rail.getBoundingClientRect();
+const centerOf = (el) => {
+  const r = el.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
 
-export const setInteractionOrigin = (el) => {
-  const r = el.getBoundingClientRect();
-  lastInteractionPoint = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-};
+export const railCenter = () => centerOf(document.getElementById('tabRail'));
+
+export const lastInteractionPoint = () => (originEl && originEl.isConnected ? centerOf(originEl) : null);
+
+export const setInteractionOrigin = (el) => { originEl = el; };

@@ -12,7 +12,10 @@ import { updateLookButtonLabel } from './appearance-menu.js';
 import { renderQr } from './qr-dialog.js';
 
 const sweepStaticStrings = () => {
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const text = t(el.dataset.i18n);
+    if (el.textContent !== text) el.textContent = text;
+  });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.dataset.i18nTitle)); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder)); });
@@ -48,8 +51,10 @@ export const applyI18n = (opts = {}) => {
   const { rebuild = true } = opts;
   invalidateSearchIndex();
 
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const root = document.documentElement;
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  if (root.lang !== lang) root.lang = lang;
+  if (root.dir !== dir) root.dir = dir;
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDescription'));
   applyManifest();
   sweepStaticStrings();
@@ -59,7 +64,7 @@ export const applyI18n = (opts = {}) => {
   updateZenButtonLabel();
   updateDataButtonLabel();
   updateLookButtonLabel();
-  syncZenMetrics();
+  if (rebuild) syncZenMetrics();
   if (document.getElementById('lx-qr')?.open) renderQr();
 
   if (!rebuild) return;

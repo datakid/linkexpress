@@ -23,7 +23,8 @@ export const syncZenMetrics = () => {
   const header = document.querySelector('.site-header');
   if (!header) return;
   const h = isZen() ? (header.firstElementChild?.offsetHeight || 0) : header.scrollHeight;
-  if (h) document.documentElement.style.setProperty('--site-header-height', `${Math.ceil(h)}px`);
+  const next = `${Math.ceil(h)}px`;
+  if (h && header.style.getPropertyValue('--site-header-height') !== next) header.style.setProperty('--site-header-height', next);
 };
 
 const announceZen = (enabled) => {
