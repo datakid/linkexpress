@@ -62,6 +62,7 @@ const cleanGradient = (g, color) => {
   return DEFAULT_GRADIENT.map((d, i) => cleanHex(Array.isArray(g) ? g[i] : null, d));
 };
 
+const cleanRepo = (r) => (typeof r === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r) ? r : '');
 const cleanApp = (a, { allowHttp, allowVariants }) => {
   if (!isObj(a)) return null;
   const title = cleanLoc(a.title);
@@ -78,6 +79,7 @@ const cleanApp = (a, { allowHttp, allowVariants }) => {
       if (!url || !label) return null;
       seen.add(v.id);
       const variant = { id: v.id, label, url, icon: cleanIcon(v.icon) };
+      if (cleanRepo(v.repo)) variant.repo = cleanRepo(v.repo);
       return variant;
     }).filter(Boolean);
     if (!variants.length) return null;
@@ -87,6 +89,7 @@ const cleanApp = (a, { allowHttp, allowVariants }) => {
     const url = safeUrl(a.url, allowHttp);
     if (!url) return null;
     app.url = url;
+    if (cleanRepo(a.repo)) app.repo = cleanRepo(a.repo);
   }
   if (a.closed === true) {
     app.closed = true;

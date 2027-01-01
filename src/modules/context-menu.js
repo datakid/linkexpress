@@ -144,6 +144,7 @@ export const openCardContextMenu = (card, clientX, clientY, fromKeyboard = false
   const activeChip = card.querySelector('.variant-chip.is-active');
   const chipIndex = activeChip ? Number(activeChip.dataset.variantIndex) : (card.classList.contains('app-card--icon') && card.dataset.variantIndex !== undefined ? Number(card.dataset.variantIndex) : -1);
   const activeVariant = app && app.variants && app.variants[chipIndex] ? app.variants[chipIndex] : null;
+  const activeRepo = (activeVariant || app)?.repo;
   const title = app ? loc(app.title) : '';
   const iconName = activeVariant ? activeVariant.icon : (app ? app.icon : 'fa-circle');
   let host = '';
@@ -181,6 +182,7 @@ export const openCardContextMenu = (card, clientX, clientY, fromKeyboard = false
     <div class="lx-context-menu-sep" role="separator"></div>
     <div class="ctx-group" role="group">
       <button type="button" data-action="copy" role="menuitem" class="ctx-item">${icon('fa-copy')}<span class="ctx-label">${escapeHtml(t('ctxCopyLink'))}</span></button>
+      ${activeRepo ? `<button type="button" data-action="source" role="menuitem" class="ctx-item">${icon('fa-code')}<span class="ctx-label">${escapeHtml(t('ctxSource'))}</span></button>` : ''}
       <button type="button" data-action="copy-name" role="menuitem" class="ctx-item">${icon('fa-font')}<span class="ctx-label">${escapeHtml(t('ctxCopyName'))}</span></button>
       <button type="button" data-action="qr" role="menuitem" class="ctx-item">${icon('fa-qrcode')}<span class="ctx-label">${escapeHtml(t('ctxQr'))}</span>${kbdHint(isMacPlatform() ? '⌥Q' : 'Alt Q')}</button>
       <button type="button" data-action="details" role="menuitem" class="ctx-item">${icon('fa-magnifying-glass')}<span class="ctx-label">${escapeHtml(t('ctxDetails'))}</span>${kbdHint(isMacPlatform() ? '⌘K' : 'Ctrl K')}</button>
@@ -226,6 +228,11 @@ export const openCardContextMenu = (card, clientX, clientY, fromKeyboard = false
     const ok = activeUrl ? await copyToClipboard(activeUrl) : false;
     sfx.click();
     flashItem(btn, ok, t('linkCopied'));
+  });
+  menu.querySelector('[data-action="source"]')?.addEventListener('click', () => {
+    sfx.click();
+    window.open(`https://github.com/${activeRepo}`, '_blank', 'noopener');
+    closeContextMenu();
   });
   menu.querySelector('[data-action="copy-name"]').addEventListener('click', async (e) => {
     const btn = e.currentTarget;

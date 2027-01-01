@@ -40,6 +40,7 @@ export const STRINGS = {
   ctxOpen: { ar: 'فتح', en: 'Open' },
   ctxCopyLink: { ar: 'نسخ الرابط', en: 'Copy link' },
   ctxCopyName: { ar: 'نسخ الاسم', en: 'Copy name' },
+  ctxSource: { ar: 'الكود المصدري', en: 'Source code' },
   ctxDetails: { ar: 'عرض التفاصيل', en: 'Show details' },
   ctxDefault: { ar: 'افتراضي', en: 'Default' },
   ctxCurrent: { ar: 'الحالية', en: 'Current' },

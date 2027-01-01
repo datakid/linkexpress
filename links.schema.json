@@ -140,6 +140,7 @@
             }
           ]
         },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$" },
         "url": {
           "type": "string",
           "format": "uri",
@@ -220,6 +221,7 @@
           ],
           "description": "Single colour; when set, the app derives the gradient from it and ignores gradient."
         },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$" },
         "url": {
           "type": "string",
           "format": "uri",

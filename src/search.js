@@ -253,6 +253,7 @@ export const flattenCatalogue = (groups) => groups.flatMap((cat) => cat.apps.fla
         id: `${app.id}::${v.id}`,
         title: { ar: `${app.title.ar} · ${v.label.ar}`, en: `${app.title.en} · ${v.label.en}` },
         url: v.url,
+        repo: v.repo,
         icon: v.icon,
         gradient: app.gradient,
         isNew: app.isNew,
@@ -307,6 +308,9 @@ const buildDoc = (entry, opts) => {
         if (f) fields.push(f);
       }
     }
+  }
+  if (app.repo) {
+    for (const f of [makeField(KIND.host, app.repo.split('/')[1]), makeField(KIND.url, `github.com/${app.repo}`)]) if (f) fields.push(f);
   }
   let host = '';
   let urlKey = '';
